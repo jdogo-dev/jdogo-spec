@@ -1,0 +1,88 @@
+(* =========================================================================
+   JDOGO 2.0 FORMAL WIRE GRAMMAR (W3C-compliant EBNF)
+   Specification: Efficient Structured Data Serialization & AI Context Engine
+   Version: 2.0.0
+   ========================================================================= *)
+
+Document                ::= ( MagicHeader Newline )? Body
+
+(* --- Header Section --- *)
+MagicHeader             ::= "!JDOGO/" Version ( Whitespace HeaderAttribute )*
+Version                 ::= [1-9] [0-9]*
+HeaderAttribute         ::= ModeAttribute | SchemaAttribute | ContextAttribute | VersionAttribute | TenantAttribute | HashAttribute | BaseAttribute | TargetAttribute | CustomAttribute
+
+ModeAttribute           ::= "@mode" Whitespace ModeValue
+ModeValue               ::= "COMPACT" | "TYPED" | "DELTA" | "SNAPSHOT" | "REF" | "ENVELOPE" | "JSON" | "TOON"
+
+SchemaAttribute         ::= "@schema" Whitespace Identifier ( "#" Fingerprint )?
+Fingerprint             ::= [a-fA-F0-9]{64}
+
+ContextAttribute        ::= "@context" Whitespace Identifier
+VersionAttribute        ::= "@v" Whitespace [0-9]+
+TenantAttribute         ::= "@tenant" Whitespace Identifier
+HashAttribute           ::= "@hash" Whitespace [a-fA-F0-9]{64}
+BaseAttribute           ::= "@base" Whitespace [0-9]+
+TargetAttribute         ::= "@target" Whitespace [0-9]+
+CustomAttribute         ::= "@" Identifier Whitespace AttributeValue
+
+AttributeValue          ::= [^\r\n\t ]+
+
+(* --- Body Variants by Mode --- *)
+Body                    ::= CompactBody | TypedBody | DeltaBody | RefBody | EnvelopeBody | ScalarBody
+
+(* --- Mode: COMPACT --- *)
+CompactBody             ::= EmptyCollection | NullCollection | TabularData
+EmptyCollection         ::= "@empty[]"
+NullCollection          ::= "@nulls[" [0-9]+ "]"
+TabularData             ::= CompactHeader Newline ( Row ( Newline Row )* )?
+CompactHeader           ::= "@" FieldName ( "," FieldName )*
+Row                     ::= Cell ( "|" Cell )*
+Cell                    ::= NullCell | EscapedText | SubObject | ScalarList
+NullCell                ::= "~" | ""
+SubObject               ::= "{" ( KeyValue ( "," KeyValue )* )? "}"
+KeyValue                ::= Identifier "=" EscapedText
+ScalarList              ::= "[" ( EscapedText ( "," EscapedText )* )? "]"
+
+(* --- Mode: TYPED --- *)
+TypedBody               ::= TypedHeader Newline ( Row ( Newline Row )* )?
+TypedHeader             ::= "@fields" Whitespace TypedField ( "," TypedField )*
+TypedField              ::= FieldName ":" TypeDefinition
+TypeDefinition          ::= PrimitiveType | ListType | MapType | CustomType
+PrimitiveType           ::= "int32" | "int64" | "double" | "float" | "bool" | "string" | "bytes" | "any"
+ListType                ::= "list<" TypeDefinition ">"
+MapType                 ::= "map<" TypeDefinition "," TypeDefinition ">"
+CustomType              ::= Identifier
+
+(* --- Mode: DELTA --- *)
+DeltaBody               ::= DeltaLine ( Newline DeltaLine )*
+DeltaLine               ::= AddMutation | ModifyMutation | DeleteMutation
+AddMutation             ::= "+" FieldName "=" EscapedText
+ModifyMutation          ::= "~" FieldName "=" EscapedText
+DeleteMutation          ::= "-" FieldName
+
+(* --- Mode: REF --- *)
+RefBody                 ::= (* State reference pointers are declared completely in MagicHeader attributes *)
+
+(* --- Mode: ENVELOPE --- *)
+EnvelopeBody            ::= EnvelopeMetadata Newline "---" Newline Payload
+EnvelopeMetadata        ::= DigestDeclaration ( Newline SignatureDeclaration )?
+DigestDeclaration       ::= "@digest" Whitespace DigestAlgorithm ":" HexDigest
+DigestAlgorithm         ::= "SHA-256" | "SHA-512"
+HexDigest               ::= [a-fA-F0-9]+
+SignatureDeclaration    ::= "@signature" Whitespace SignatureAlgorithm ":" IssuerId ":" Base64Signature
+SignatureAlgorithm      ::= "Ed25519" | "ES256" | "RS256"
+IssuerId                ::= Identifier
+Base64Signature         ::= [A-Za-z0-9+/=]+
+Payload                 ::= Document
+
+(* --- Scalar Body --- *)
+ScalarBody              ::= EscapedText
+
+(* --- Lexical Tokens & Escapes --- *)
+Identifier              ::= [a-zA-Z_] [a-zA-Z0-9_\-\.]*
+FieldName               ::= [a-zA-Z0-9_\-\.]+
+EscapedText             ::= ( NormalChar | EscapeSequence )*
+NormalChar              ::= [^\\|\r\n\t,!=]
+EscapeSequence          ::= "\\" [\\|,!=~trn]
+Whitespace              ::= [ \t]+
+Newline                 ::= "\r\n" | "\n"
