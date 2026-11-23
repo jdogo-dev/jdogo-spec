@@ -1,0 +1,358 @@
+[ {
+  "id" : "hybrid_sparse_events",
+  "name" : "Wide sparse rows (hybrid @: form) with quoting, nulls, booleans and nested values",
+  "data" : [ {
+    "event_id" : "EVT-900000",
+    "type" : "click",
+    "referrer" : "referrer_21",
+    "device" : "device_27",
+    "duration_ms" : 4166,
+    "error_code" : "error_code_3",
+    "latency_ms" : 753
+  }, {
+    "event_id" : "EVT-900001",
+    "type" : "view",
+    "referrer" : "referrer_19",
+    "device" : "device_8",
+    "duration_ms" : 4806,
+    "latency_ms" : 1100,
+    "note" : "a, \"b\" {c}"
+  }, {
+    "event_id" : "EVT-900002",
+    "type" : "signup",
+    "page" : "page_5",
+    "duration_ms" : 4689,
+    "referrer" : null
+  }, {
+    "event_id" : "EVT-900003",
+    "type" : "click",
+    "page" : "page_2",
+    "latency_ms" : 1482,
+    "flag" : true
+  }, {
+    "event_id" : "EVT-900004",
+    "type" : "view",
+    "referrer" : "referrer_19",
+    "variant" : "variant_17",
+    "code" : "007"
+  }, {
+    "event_id" : "EVT-900005",
+    "type" : "signup",
+    "referrer" : "referrer_16",
+    "campaign" : "campaign_18",
+    "label" : "true"
+  }, {
+    "event_id" : "EVT-900006",
+    "type" : "click",
+    "variant" : "variant_23",
+    "city" : "New York"
+  }, {
+    "event_id" : "EVT-900007",
+    "type" : "view",
+    "empty" : ""
+  }, {
+    "event_id" : "EVT-900008",
+    "type" : "signup",
+    "referrer" : "referrer_10",
+    "device" : "device_8",
+    "error_code" : "error_code_13",
+    "meta" : {
+      "k" : 1,
+      "tags" : [ "x", "y" ]
+    }
+  }, {
+    "event_id" : "EVT-900009",
+    "type" : "click",
+    "device" : "device_14",
+    "error_code" : "error_code_3",
+    "variant" : "variant_8",
+    "ratio" : 2.5
+  }, {
+    "event_id" : "EVT-900010",
+    "type" : "view",
+    "page" : "page_27",
+    "device" : "device_1",
+    "country" : "country_18",
+    "tilde" : "~"
+  }, {
+    "event_id" : "EVT-900011",
+    "type" : "signup",
+    "device" : "device_29"
+  } ],
+  "wire" : "@:event_id,type\nEVT-900000,click referrer=referrer_21 device=device_27 duration_ms=4166 error_code=error_code_3 latency_ms=753\nEVT-900001,view referrer=referrer_19 device=device_8 duration_ms=4806 latency_ms=1100 note=\"a, \\\"b\\\" {c}\"\nEVT-900002,signup page=page_5 duration_ms=4689 referrer=~\nEVT-900003,click page=page_2 latency_ms=1482 flag=true\nEVT-900004,view referrer=referrer_19 variant=variant_17 code=007\nEVT-900005,signup referrer=referrer_16 campaign=campaign_18 label=\"true\"\nEVT-900006,click variant=variant_23 city=\"New York\"\nEVT-900007,view empty=\"\"\nEVT-900008,signup referrer=referrer_10 device=device_8 error_code=error_code_13 meta={k:1,tags:[x,y]}\nEVT-900009,click device=device_14 error_code=error_code_3 variant=variant_8 ratio=2.5\nEVT-900010,view page=page_27 device=device_1 country=country_18 tilde=\"~\"\nEVT-900011,signup device=device_29"
+}, {
+  "id" : "hybrid_no_dense_columns",
+  "name" : "Hybrid rows where no column is present in every row",
+  "data" : [ {
+    "k1" : 0,
+    "k2" : "v0"
+  }, {
+    "k3" : "x"
+  }, {
+    "k1" : 2,
+    "k4" : -1.25
+  }, {
+    "k2" : "y z"
+  }, {
+    "k5" : false
+  }, {
+    "k6" : "a=b"
+  }, {
+    "k7" : 1
+  }, {
+    "k8" : "end"
+  } ],
+  "wire" : "@:\nk1=0 k2=v0\nk3=x\nk1=2 k4=-1.25\nk2=\"y z\"\nk5=false\nk6=\"a=b\"\nk7=1\nk8=end"
+}, {
+  "id" : "legible_keys_affixes",
+  "name" : "Flat table with hoisted prefix/suffix and constant columns",
+  "data" : [ {
+    "sku" : "SKU-1000",
+    "email" : "user0@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 0,
+    "price" : 9.5
+  }, {
+    "sku" : "SKU-1001",
+    "email" : "user1@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 3,
+    "price" : 10.5
+  }, {
+    "sku" : "SKU-1002",
+    "email" : "user2@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 6,
+    "price" : 11.5
+  }, {
+    "sku" : "SKU-1003",
+    "email" : "user3@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 9,
+    "price" : 12.5
+  }, {
+    "sku" : "SKU-1004",
+    "email" : "user4@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 12,
+    "price" : 13.5
+  }, {
+    "sku" : "SKU-1005",
+    "email" : "user5@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 15,
+    "price" : 14.5
+  }, {
+    "sku" : "SKU-1006",
+    "email" : "user6@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 18,
+    "price" : 15.5
+  }, {
+    "sku" : "SKU-1007",
+    "email" : "user7@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 21,
+    "price" : 16.5
+  }, {
+    "sku" : "SKU-1008",
+    "email" : "user8@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 24,
+    "price" : 17.5
+  }, {
+    "sku" : "SKU-1009",
+    "email" : "user9@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 27,
+    "price" : 18.5
+  }, {
+    "sku" : "SKU-1010",
+    "email" : "user10@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 30,
+    "price" : 19.5
+  }, {
+    "sku" : "SKU-1011",
+    "email" : "user11@acme.io",
+    "warehouse" : "WH-EAST",
+    "qty" : 33,
+    "price" : 20.5
+  } ],
+  "wire" : "@sku,email$@acme.io,warehouse=WH-EAST,qty,price\nSKU-1000,user0,0,9.5\nSKU-1001,user1,3,10.5\nSKU-1002,user2,6,11.5\nSKU-1003,user3,9,12.5\nSKU-1004,user4,12,13.5\nSKU-1005,user5,15,14.5\nSKU-1006,user6,18,15.5\nSKU-1007,user7,21,16.5\nSKU-1008,user8,24,17.5\nSKU-1009,user9,27,18.5\nSKU-1010,user10,30,19.5\nSKU-1011,user11,33,20.5"
+}, {
+  "id" : "legible_keys_nested_headers",
+  "name" : "Rows with nested objects and lists of objects (col{a,b}, col[]{a,b})",
+  "data" : [ {
+    "order_id" : "ORD-5000",
+    "customer" : {
+      "id" : "C0",
+      "address" : {
+        "city" : "Paris",
+        "zip" : "10000"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    } ]
+  }, {
+    "order_id" : "ORD-5001",
+    "customer" : {
+      "id" : "C1",
+      "address" : {
+        "city" : "Oslo",
+        "zip" : "10001"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    }, {
+      "sku" : "S1",
+      "qty" : 2
+    } ]
+  }, {
+    "order_id" : "ORD-5002",
+    "customer" : {
+      "id" : "C2",
+      "address" : {
+        "city" : "Tokyo",
+        "zip" : "10002"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    }, {
+      "sku" : "S1",
+      "qty" : 2
+    }, {
+      "sku" : "S2",
+      "qty" : 3
+    } ]
+  }, {
+    "order_id" : "ORD-5003",
+    "customer" : {
+      "id" : "C3",
+      "address" : {
+        "city" : "Paris",
+        "zip" : "10003"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    } ]
+  }, {
+    "order_id" : "ORD-5004",
+    "customer" : {
+      "id" : "C0",
+      "address" : {
+        "city" : "Oslo",
+        "zip" : "10004"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    }, {
+      "sku" : "S1",
+      "qty" : 2
+    } ]
+  }, {
+    "order_id" : "ORD-5005",
+    "customer" : {
+      "id" : "C1",
+      "address" : {
+        "city" : "Tokyo",
+        "zip" : "10005"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    }, {
+      "sku" : "S1",
+      "qty" : 2
+    }, {
+      "sku" : "S2",
+      "qty" : 3
+    } ]
+  }, {
+    "order_id" : "ORD-5006",
+    "customer" : {
+      "id" : "C2",
+      "address" : {
+        "city" : "Paris",
+        "zip" : "10006"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    } ]
+  }, {
+    "order_id" : "ORD-5007",
+    "customer" : {
+      "id" : "C3",
+      "address" : {
+        "city" : "Oslo",
+        "zip" : "10007"
+      }
+    },
+    "items" : [ {
+      "sku" : "S0",
+      "qty" : 1
+    }, {
+      "sku" : "S1",
+      "qty" : 2
+    } ]
+  } ],
+  "wire" : "@order_id,customer{id,address{city,zip}},items[]{sku,qty}\nORD-5000,C0,Paris,\"10000\",[S0,1]\nORD-5001,C1,Oslo,\"10001\",[S0,1;S1,2]\nORD-5002,C2,Tokyo,\"10002\",[S0,1;S1,2;S2,3]\nORD-5003,C3,Paris,\"10003\",[S0,1]\nORD-5004,C0,Oslo,\"10004\",[S0,1;S1,2]\nORD-5005,C1,Tokyo,\"10005\",[S0,1;S1,2;S2,3]\nORD-5006,C2,Paris,\"10006\",[S0,1]\nORD-5007,C3,Oslo,\"10007\",[S0,1;S1,2]"
+}, {
+  "id" : "legible_keys_nulls",
+  "name" : "Flat table with null cells and quoted values",
+  "data" : [ {
+    "id" : 0,
+    "notes" : null,
+    "discount" : 0
+  }, {
+    "id" : 1,
+    "notes" : "Rush order",
+    "discount" : null
+  }, {
+    "id" : 2,
+    "notes" : "Leave at door",
+    "discount" : 2
+  }, {
+    "id" : 3,
+    "notes" : null,
+    "discount" : null
+  }, {
+    "id" : 4,
+    "notes" : "Rush order",
+    "discount" : 4
+  }, {
+    "id" : 5,
+    "notes" : "Leave at door",
+    "discount" : null
+  }, {
+    "id" : 6,
+    "notes" : null,
+    "discount" : 6
+  }, {
+    "id" : 7,
+    "notes" : "Rush order",
+    "discount" : null
+  }, {
+    "id" : 8,
+    "notes" : "Leave at door",
+    "discount" : 8
+  }, {
+    "id" : 9,
+    "notes" : null,
+    "discount" : null
+  } ],
+  "wire" : "@id,notes,discount\n0,~,0\n1,Rush order,~\n2,Leave at door,2\n3,~,~\n4,Rush order,4\n5,Leave at door,~\n6,~,6\n7,Rush order,~\n8,Leave at door,8\n9,~,~"
+} ]
