@@ -1,0 +1,2052 @@
+[ {
+  "name" : "default_call_no_grounding",
+  "question" : "How many users are in Legal? Respond with only the count.",
+  "data" : [ {
+    "user_id" : "U1",
+    "name" : "User1",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U2",
+    "name" : "User2",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U3",
+    "name" : "User3",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U4",
+    "name" : "User4",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U5",
+    "name" : "User5",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U6",
+    "name" : "User6",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U7",
+    "name" : "User7",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U8",
+    "name" : "User8",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U9",
+    "name" : "User9",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U10",
+    "name" : "User10",
+    "dept" : "Legal"
+  } ],
+  "options" : {
+    "grounded" : false,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are in Legal? Respond with only the count."
+}, {
+  "name" : "grounded_how_many_users",
+  "question" : "How many users are in Legal? Respond with only the count.",
+  "data" : [ {
+    "user_id" : "U1",
+    "name" : "User1",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U2",
+    "name" : "User2",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U3",
+    "name" : "User3",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U4",
+    "name" : "User4",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U5",
+    "name" : "User5",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U6",
+    "name" : "User6",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U7",
+    "name" : "User7",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U8",
+    "name" : "User8",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U9",
+    "name" : "User9",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U10",
+    "name" : "User10",
+    "dept" : "Legal"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are in Legal? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "grounded_how_many_orders",
+  "question" : "How many orders were paid?",
+  "data" : [ {
+    "order_id" : "ORD-5001",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5002",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5003",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5004",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5005",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5006",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5007",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5008",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5009",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5010",
+    "status" : "PAID"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@order_id,status\nORD-5001,PENDING\nORD-5002,PAID\nORD-5003,PENDING\nORD-5004,PAID\nORD-5005,PENDING\nORD-5006,PAID\nORD-5007,PENDING\nORD-5008,PAID\nORD-5009,PENDING\nORD-5010,PAID\n\nQuestion: How many orders were paid? First list the order_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "grounded_how_many_users_valid",
+  "question" : "How many users are valid?",
+  "data" : [ {
+    "user_id" : "U1",
+    "name" : "User1",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U2",
+    "name" : "User2",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U3",
+    "name" : "User3",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U4",
+    "name" : "User4",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U5",
+    "name" : "User5",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U6",
+    "name" : "User6",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U7",
+    "name" : "User7",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U8",
+    "name" : "User8",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U9",
+    "name" : "User9",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U10",
+    "name" : "User10",
+    "dept" : "Legal"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are valid? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "not_grounded_phone_number",
+  "question" : "What is the phone number of user 1?",
+  "data" : [ {
+    "user_id" : "U1",
+    "name" : "User1",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U2",
+    "name" : "User2",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U3",
+    "name" : "User3",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U4",
+    "name" : "User4",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U5",
+    "name" : "User5",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U6",
+    "name" : "User6",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U7",
+    "name" : "User7",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U8",
+    "name" : "User8",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U9",
+    "name" : "User9",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U10",
+    "name" : "User10",
+    "dept" : "Legal"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: What is the phone number of user 1?"
+}, {
+  "name" : "not_grounded_order_number_last_row",
+  "question" : "What is the order number of the last row?",
+  "data" : [ {
+    "order_id" : "ORD-5001",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5002",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5003",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5004",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5005",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5006",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5007",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5008",
+    "status" : "PAID"
+  }, {
+    "order_id" : "ORD-5009",
+    "status" : "PENDING"
+  }, {
+    "order_id" : "ORD-5010",
+    "status" : "PAID"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@order_id,status\nORD-5001,PENDING\nORD-5002,PAID\nORD-5003,PENDING\nORD-5004,PAID\nORD-5005,PENDING\nORD-5006,PAID\nORD-5007,PENDING\nORD-5008,PAID\nORD-5009,PENDING\nORD-5010,PAID\n\nQuestion: What is the order number of the last row?"
+}, {
+  "name" : "not_grounded_which_users",
+  "question" : "Which users are in Legal?",
+  "data" : [ {
+    "user_id" : "U1",
+    "name" : "User1",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U2",
+    "name" : "User2",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U3",
+    "name" : "User3",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U4",
+    "name" : "User4",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U5",
+    "name" : "User5",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U6",
+    "name" : "User6",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U7",
+    "name" : "User7",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U8",
+    "name" : "User8",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U9",
+    "name" : "User9",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U10",
+    "name" : "User10",
+    "dept" : "Legal"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: Which users are in Legal?"
+}, {
+  "name" : "not_grounded_list_ids",
+  "question" : "List the ids of users in Legal.",
+  "data" : [ {
+    "user_id" : "U1",
+    "name" : "User1",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U2",
+    "name" : "User2",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U3",
+    "name" : "User3",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U4",
+    "name" : "User4",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U5",
+    "name" : "User5",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U6",
+    "name" : "User6",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U7",
+    "name" : "User7",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U8",
+    "name" : "User8",
+    "dept" : "Legal"
+  }, {
+    "user_id" : "U9",
+    "name" : "User9",
+    "dept" : "Engineering"
+  }, {
+    "user_id" : "U10",
+    "name" : "User10",
+    "dept" : "Legal"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: List the ids of users in Legal."
+}, {
+  "name" : "grounded_count_failed_transactions",
+  "question" : "Count the FAILED transactions.",
+  "data" : [ {
+    "tx_id" : "TX_1",
+    "status" : "SUCCESS"
+  }, {
+    "tx_id" : "TX_2",
+    "status" : "FAILED"
+  }, {
+    "tx_id" : "TX_3",
+    "status" : "SUCCESS"
+  }, {
+    "tx_id" : "TX_4",
+    "status" : "FAILED"
+  }, {
+    "tx_id" : "TX_5",
+    "status" : "SUCCESS"
+  }, {
+    "tx_id" : "TX_6",
+    "status" : "FAILED"
+  }, {
+    "tx_id" : "TX_7",
+    "status" : "SUCCESS"
+  }, {
+    "tx_id" : "TX_8",
+    "status" : "FAILED"
+  }, {
+    "tx_id" : "TX_9",
+    "status" : "SUCCESS"
+  }, {
+    "tx_id" : "TX_10",
+    "status" : "FAILED"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@tx_id,status\nTX_1,SUCCESS\nTX_2,FAILED\nTX_3,SUCCESS\nTX_4,FAILED\nTX_5,SUCCESS\nTX_6,FAILED\nTX_7,SUCCESS\nTX_8,FAILED\nTX_9,SUCCESS\nTX_10,FAILED\n\nQuestion: Count the FAILED transactions. First list the tx_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "grounded_number_of_items",
+  "question" : "Number of items in Hardware?",
+  "data" : [ {
+    "item_id" : "ITEM-1",
+    "category" : "Software"
+  }, {
+    "item_id" : "ITEM-2",
+    "category" : "Hardware"
+  }, {
+    "item_id" : "ITEM-3",
+    "category" : "Software"
+  }, {
+    "item_id" : "ITEM-4",
+    "category" : "Hardware"
+  }, {
+    "item_id" : "ITEM-5",
+    "category" : "Software"
+  }, {
+    "item_id" : "ITEM-6",
+    "category" : "Hardware"
+  }, {
+    "item_id" : "ITEM-7",
+    "category" : "Software"
+  }, {
+    "item_id" : "ITEM-8",
+    "category" : "Hardware"
+  }, {
+    "item_id" : "ITEM-9",
+    "category" : "Software"
+  }, {
+    "item_id" : "ITEM-10",
+    "category" : "Hardware"
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@item_id,category\nITEM-1,Software\nITEM-2,Hardware\nITEM-3,Software\nITEM-4,Hardware\nITEM-5,Software\nITEM-6,Hardware\nITEM-7,Software\nITEM-8,Hardware\nITEM-9,Software\nITEM-10,Hardware\n\nQuestion: Number of items in Hardware? First list the item_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "table_200_rows_grounded",
+  "question" : "How many rows have val > 5?",
+  "data" : [ {
+    "id" : 1,
+    "val" : 10
+  }, {
+    "id" : 2,
+    "val" : 20
+  }, {
+    "id" : 3,
+    "val" : 30
+  }, {
+    "id" : 4,
+    "val" : 40
+  }, {
+    "id" : 5,
+    "val" : 50
+  }, {
+    "id" : 6,
+    "val" : 60
+  }, {
+    "id" : 7,
+    "val" : 70
+  }, {
+    "id" : 8,
+    "val" : 80
+  }, {
+    "id" : 9,
+    "val" : 90
+  }, {
+    "id" : 10,
+    "val" : 100
+  }, {
+    "id" : 11,
+    "val" : 110
+  }, {
+    "id" : 12,
+    "val" : 120
+  }, {
+    "id" : 13,
+    "val" : 130
+  }, {
+    "id" : 14,
+    "val" : 140
+  }, {
+    "id" : 15,
+    "val" : 150
+  }, {
+    "id" : 16,
+    "val" : 160
+  }, {
+    "id" : 17,
+    "val" : 170
+  }, {
+    "id" : 18,
+    "val" : 180
+  }, {
+    "id" : 19,
+    "val" : 190
+  }, {
+    "id" : 20,
+    "val" : 200
+  }, {
+    "id" : 21,
+    "val" : 210
+  }, {
+    "id" : 22,
+    "val" : 220
+  }, {
+    "id" : 23,
+    "val" : 230
+  }, {
+    "id" : 24,
+    "val" : 240
+  }, {
+    "id" : 25,
+    "val" : 250
+  }, {
+    "id" : 26,
+    "val" : 260
+  }, {
+    "id" : 27,
+    "val" : 270
+  }, {
+    "id" : 28,
+    "val" : 280
+  }, {
+    "id" : 29,
+    "val" : 290
+  }, {
+    "id" : 30,
+    "val" : 300
+  }, {
+    "id" : 31,
+    "val" : 310
+  }, {
+    "id" : 32,
+    "val" : 320
+  }, {
+    "id" : 33,
+    "val" : 330
+  }, {
+    "id" : 34,
+    "val" : 340
+  }, {
+    "id" : 35,
+    "val" : 350
+  }, {
+    "id" : 36,
+    "val" : 360
+  }, {
+    "id" : 37,
+    "val" : 370
+  }, {
+    "id" : 38,
+    "val" : 380
+  }, {
+    "id" : 39,
+    "val" : 390
+  }, {
+    "id" : 40,
+    "val" : 400
+  }, {
+    "id" : 41,
+    "val" : 410
+  }, {
+    "id" : 42,
+    "val" : 420
+  }, {
+    "id" : 43,
+    "val" : 430
+  }, {
+    "id" : 44,
+    "val" : 440
+  }, {
+    "id" : 45,
+    "val" : 450
+  }, {
+    "id" : 46,
+    "val" : 460
+  }, {
+    "id" : 47,
+    "val" : 470
+  }, {
+    "id" : 48,
+    "val" : 480
+  }, {
+    "id" : 49,
+    "val" : 490
+  }, {
+    "id" : 50,
+    "val" : 500
+  }, {
+    "id" : 51,
+    "val" : 510
+  }, {
+    "id" : 52,
+    "val" : 520
+  }, {
+    "id" : 53,
+    "val" : 530
+  }, {
+    "id" : 54,
+    "val" : 540
+  }, {
+    "id" : 55,
+    "val" : 550
+  }, {
+    "id" : 56,
+    "val" : 560
+  }, {
+    "id" : 57,
+    "val" : 570
+  }, {
+    "id" : 58,
+    "val" : 580
+  }, {
+    "id" : 59,
+    "val" : 590
+  }, {
+    "id" : 60,
+    "val" : 600
+  }, {
+    "id" : 61,
+    "val" : 610
+  }, {
+    "id" : 62,
+    "val" : 620
+  }, {
+    "id" : 63,
+    "val" : 630
+  }, {
+    "id" : 64,
+    "val" : 640
+  }, {
+    "id" : 65,
+    "val" : 650
+  }, {
+    "id" : 66,
+    "val" : 660
+  }, {
+    "id" : 67,
+    "val" : 670
+  }, {
+    "id" : 68,
+    "val" : 680
+  }, {
+    "id" : 69,
+    "val" : 690
+  }, {
+    "id" : 70,
+    "val" : 700
+  }, {
+    "id" : 71,
+    "val" : 710
+  }, {
+    "id" : 72,
+    "val" : 720
+  }, {
+    "id" : 73,
+    "val" : 730
+  }, {
+    "id" : 74,
+    "val" : 740
+  }, {
+    "id" : 75,
+    "val" : 750
+  }, {
+    "id" : 76,
+    "val" : 760
+  }, {
+    "id" : 77,
+    "val" : 770
+  }, {
+    "id" : 78,
+    "val" : 780
+  }, {
+    "id" : 79,
+    "val" : 790
+  }, {
+    "id" : 80,
+    "val" : 800
+  }, {
+    "id" : 81,
+    "val" : 810
+  }, {
+    "id" : 82,
+    "val" : 820
+  }, {
+    "id" : 83,
+    "val" : 830
+  }, {
+    "id" : 84,
+    "val" : 840
+  }, {
+    "id" : 85,
+    "val" : 850
+  }, {
+    "id" : 86,
+    "val" : 860
+  }, {
+    "id" : 87,
+    "val" : 870
+  }, {
+    "id" : 88,
+    "val" : 880
+  }, {
+    "id" : 89,
+    "val" : 890
+  }, {
+    "id" : 90,
+    "val" : 900
+  }, {
+    "id" : 91,
+    "val" : 910
+  }, {
+    "id" : 92,
+    "val" : 920
+  }, {
+    "id" : 93,
+    "val" : 930
+  }, {
+    "id" : 94,
+    "val" : 940
+  }, {
+    "id" : 95,
+    "val" : 950
+  }, {
+    "id" : 96,
+    "val" : 960
+  }, {
+    "id" : 97,
+    "val" : 970
+  }, {
+    "id" : 98,
+    "val" : 980
+  }, {
+    "id" : 99,
+    "val" : 990
+  }, {
+    "id" : 100,
+    "val" : 1000
+  }, {
+    "id" : 101,
+    "val" : 1010
+  }, {
+    "id" : 102,
+    "val" : 1020
+  }, {
+    "id" : 103,
+    "val" : 1030
+  }, {
+    "id" : 104,
+    "val" : 1040
+  }, {
+    "id" : 105,
+    "val" : 1050
+  }, {
+    "id" : 106,
+    "val" : 1060
+  }, {
+    "id" : 107,
+    "val" : 1070
+  }, {
+    "id" : 108,
+    "val" : 1080
+  }, {
+    "id" : 109,
+    "val" : 1090
+  }, {
+    "id" : 110,
+    "val" : 1100
+  }, {
+    "id" : 111,
+    "val" : 1110
+  }, {
+    "id" : 112,
+    "val" : 1120
+  }, {
+    "id" : 113,
+    "val" : 1130
+  }, {
+    "id" : 114,
+    "val" : 1140
+  }, {
+    "id" : 115,
+    "val" : 1150
+  }, {
+    "id" : 116,
+    "val" : 1160
+  }, {
+    "id" : 117,
+    "val" : 1170
+  }, {
+    "id" : 118,
+    "val" : 1180
+  }, {
+    "id" : 119,
+    "val" : 1190
+  }, {
+    "id" : 120,
+    "val" : 1200
+  }, {
+    "id" : 121,
+    "val" : 1210
+  }, {
+    "id" : 122,
+    "val" : 1220
+  }, {
+    "id" : 123,
+    "val" : 1230
+  }, {
+    "id" : 124,
+    "val" : 1240
+  }, {
+    "id" : 125,
+    "val" : 1250
+  }, {
+    "id" : 126,
+    "val" : 1260
+  }, {
+    "id" : 127,
+    "val" : 1270
+  }, {
+    "id" : 128,
+    "val" : 1280
+  }, {
+    "id" : 129,
+    "val" : 1290
+  }, {
+    "id" : 130,
+    "val" : 1300
+  }, {
+    "id" : 131,
+    "val" : 1310
+  }, {
+    "id" : 132,
+    "val" : 1320
+  }, {
+    "id" : 133,
+    "val" : 1330
+  }, {
+    "id" : 134,
+    "val" : 1340
+  }, {
+    "id" : 135,
+    "val" : 1350
+  }, {
+    "id" : 136,
+    "val" : 1360
+  }, {
+    "id" : 137,
+    "val" : 1370
+  }, {
+    "id" : 138,
+    "val" : 1380
+  }, {
+    "id" : 139,
+    "val" : 1390
+  }, {
+    "id" : 140,
+    "val" : 1400
+  }, {
+    "id" : 141,
+    "val" : 1410
+  }, {
+    "id" : 142,
+    "val" : 1420
+  }, {
+    "id" : 143,
+    "val" : 1430
+  }, {
+    "id" : 144,
+    "val" : 1440
+  }, {
+    "id" : 145,
+    "val" : 1450
+  }, {
+    "id" : 146,
+    "val" : 1460
+  }, {
+    "id" : 147,
+    "val" : 1470
+  }, {
+    "id" : 148,
+    "val" : 1480
+  }, {
+    "id" : 149,
+    "val" : 1490
+  }, {
+    "id" : 150,
+    "val" : 1500
+  }, {
+    "id" : 151,
+    "val" : 1510
+  }, {
+    "id" : 152,
+    "val" : 1520
+  }, {
+    "id" : 153,
+    "val" : 1530
+  }, {
+    "id" : 154,
+    "val" : 1540
+  }, {
+    "id" : 155,
+    "val" : 1550
+  }, {
+    "id" : 156,
+    "val" : 1560
+  }, {
+    "id" : 157,
+    "val" : 1570
+  }, {
+    "id" : 158,
+    "val" : 1580
+  }, {
+    "id" : 159,
+    "val" : 1590
+  }, {
+    "id" : 160,
+    "val" : 1600
+  }, {
+    "id" : 161,
+    "val" : 1610
+  }, {
+    "id" : 162,
+    "val" : 1620
+  }, {
+    "id" : 163,
+    "val" : 1630
+  }, {
+    "id" : 164,
+    "val" : 1640
+  }, {
+    "id" : 165,
+    "val" : 1650
+  }, {
+    "id" : 166,
+    "val" : 1660
+  }, {
+    "id" : 167,
+    "val" : 1670
+  }, {
+    "id" : 168,
+    "val" : 1680
+  }, {
+    "id" : 169,
+    "val" : 1690
+  }, {
+    "id" : 170,
+    "val" : 1700
+  }, {
+    "id" : 171,
+    "val" : 1710
+  }, {
+    "id" : 172,
+    "val" : 1720
+  }, {
+    "id" : 173,
+    "val" : 1730
+  }, {
+    "id" : 174,
+    "val" : 1740
+  }, {
+    "id" : 175,
+    "val" : 1750
+  }, {
+    "id" : 176,
+    "val" : 1760
+  }, {
+    "id" : 177,
+    "val" : 1770
+  }, {
+    "id" : 178,
+    "val" : 1780
+  }, {
+    "id" : 179,
+    "val" : 1790
+  }, {
+    "id" : 180,
+    "val" : 1800
+  }, {
+    "id" : 181,
+    "val" : 1810
+  }, {
+    "id" : 182,
+    "val" : 1820
+  }, {
+    "id" : 183,
+    "val" : 1830
+  }, {
+    "id" : 184,
+    "val" : 1840
+  }, {
+    "id" : 185,
+    "val" : 1850
+  }, {
+    "id" : 186,
+    "val" : 1860
+  }, {
+    "id" : 187,
+    "val" : 1870
+  }, {
+    "id" : 188,
+    "val" : 1880
+  }, {
+    "id" : 189,
+    "val" : 1890
+  }, {
+    "id" : 190,
+    "val" : 1900
+  }, {
+    "id" : 191,
+    "val" : 1910
+  }, {
+    "id" : 192,
+    "val" : 1920
+  }, {
+    "id" : 193,
+    "val" : 1930
+  }, {
+    "id" : 194,
+    "val" : 1940
+  }, {
+    "id" : 195,
+    "val" : 1950
+  }, {
+    "id" : 196,
+    "val" : 1960
+  }, {
+    "id" : 197,
+    "val" : 1970
+  }, {
+    "id" : 198,
+    "val" : 1980
+  }, {
+    "id" : 199,
+    "val" : 1990
+  }, {
+    "id" : 200,
+    "val" : 2000
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 200 rows: the first line (after '@') names the columns, then one row per line.\n\nData (200 rows):\n@id,val\n1,10\n2,20\n3,30\n4,40\n5,50\n6,60\n7,70\n8,80\n9,90\n10,100\n11,110\n12,120\n13,130\n14,140\n15,150\n16,160\n17,170\n18,180\n19,190\n20,200\n21,210\n22,220\n23,230\n24,240\n25,250\n26,260\n27,270\n28,280\n29,290\n30,300\n31,310\n32,320\n33,330\n34,340\n35,350\n36,360\n37,370\n38,380\n39,390\n40,400\n41,410\n42,420\n43,430\n44,440\n45,450\n46,460\n47,470\n48,480\n49,490\n50,500\n51,510\n52,520\n53,530\n54,540\n55,550\n56,560\n57,570\n58,580\n59,590\n60,600\n61,610\n62,620\n63,630\n64,640\n65,650\n66,660\n67,670\n68,680\n69,690\n70,700\n71,710\n72,720\n73,730\n74,740\n75,750\n76,760\n77,770\n78,780\n79,790\n80,800\n81,810\n82,820\n83,830\n84,840\n85,850\n86,860\n87,870\n88,880\n89,890\n90,900\n91,910\n92,920\n93,930\n94,940\n95,950\n96,960\n97,970\n98,980\n99,990\n100,1000\n101,1010\n102,1020\n103,1030\n104,1040\n105,1050\n106,1060\n107,1070\n108,1080\n109,1090\n110,1100\n111,1110\n112,1120\n113,1130\n114,1140\n115,1150\n116,1160\n117,1170\n118,1180\n119,1190\n120,1200\n121,1210\n122,1220\n123,1230\n124,1240\n125,1250\n126,1260\n127,1270\n128,1280\n129,1290\n130,1300\n131,1310\n132,1320\n133,1330\n134,1340\n135,1350\n136,1360\n137,1370\n138,1380\n139,1390\n140,1400\n141,1410\n142,1420\n143,1430\n144,1440\n145,1450\n146,1460\n147,1470\n148,1480\n149,1490\n150,1500\n151,1510\n152,1520\n153,1530\n154,1540\n155,1550\n156,1560\n157,1570\n158,1580\n159,1590\n160,1600\n161,1610\n162,1620\n163,1630\n164,1640\n165,1650\n166,1660\n167,1670\n168,1680\n169,1690\n170,1700\n171,1710\n172,1720\n173,1730\n174,1740\n175,1750\n176,1760\n177,1770\n178,1780\n179,1790\n180,1800\n181,1810\n182,1820\n183,1830\n184,1840\n185,1850\n186,1860\n187,1870\n188,1880\n189,1890\n190,1900\n191,1910\n192,1920\n193,1930\n194,1940\n195,1950\n196,1960\n197,1970\n198,1980\n199,1990\n200,2000\n\nQuestion: How many rows have val > 5? First list the id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "table_201_rows_not_grounded",
+  "question" : "How many rows have val > 5?",
+  "data" : [ {
+    "id" : 1,
+    "val" : 10
+  }, {
+    "id" : 2,
+    "val" : 20
+  }, {
+    "id" : 3,
+    "val" : 30
+  }, {
+    "id" : 4,
+    "val" : 40
+  }, {
+    "id" : 5,
+    "val" : 50
+  }, {
+    "id" : 6,
+    "val" : 60
+  }, {
+    "id" : 7,
+    "val" : 70
+  }, {
+    "id" : 8,
+    "val" : 80
+  }, {
+    "id" : 9,
+    "val" : 90
+  }, {
+    "id" : 10,
+    "val" : 100
+  }, {
+    "id" : 11,
+    "val" : 110
+  }, {
+    "id" : 12,
+    "val" : 120
+  }, {
+    "id" : 13,
+    "val" : 130
+  }, {
+    "id" : 14,
+    "val" : 140
+  }, {
+    "id" : 15,
+    "val" : 150
+  }, {
+    "id" : 16,
+    "val" : 160
+  }, {
+    "id" : 17,
+    "val" : 170
+  }, {
+    "id" : 18,
+    "val" : 180
+  }, {
+    "id" : 19,
+    "val" : 190
+  }, {
+    "id" : 20,
+    "val" : 200
+  }, {
+    "id" : 21,
+    "val" : 210
+  }, {
+    "id" : 22,
+    "val" : 220
+  }, {
+    "id" : 23,
+    "val" : 230
+  }, {
+    "id" : 24,
+    "val" : 240
+  }, {
+    "id" : 25,
+    "val" : 250
+  }, {
+    "id" : 26,
+    "val" : 260
+  }, {
+    "id" : 27,
+    "val" : 270
+  }, {
+    "id" : 28,
+    "val" : 280
+  }, {
+    "id" : 29,
+    "val" : 290
+  }, {
+    "id" : 30,
+    "val" : 300
+  }, {
+    "id" : 31,
+    "val" : 310
+  }, {
+    "id" : 32,
+    "val" : 320
+  }, {
+    "id" : 33,
+    "val" : 330
+  }, {
+    "id" : 34,
+    "val" : 340
+  }, {
+    "id" : 35,
+    "val" : 350
+  }, {
+    "id" : 36,
+    "val" : 360
+  }, {
+    "id" : 37,
+    "val" : 370
+  }, {
+    "id" : 38,
+    "val" : 380
+  }, {
+    "id" : 39,
+    "val" : 390
+  }, {
+    "id" : 40,
+    "val" : 400
+  }, {
+    "id" : 41,
+    "val" : 410
+  }, {
+    "id" : 42,
+    "val" : 420
+  }, {
+    "id" : 43,
+    "val" : 430
+  }, {
+    "id" : 44,
+    "val" : 440
+  }, {
+    "id" : 45,
+    "val" : 450
+  }, {
+    "id" : 46,
+    "val" : 460
+  }, {
+    "id" : 47,
+    "val" : 470
+  }, {
+    "id" : 48,
+    "val" : 480
+  }, {
+    "id" : 49,
+    "val" : 490
+  }, {
+    "id" : 50,
+    "val" : 500
+  }, {
+    "id" : 51,
+    "val" : 510
+  }, {
+    "id" : 52,
+    "val" : 520
+  }, {
+    "id" : 53,
+    "val" : 530
+  }, {
+    "id" : 54,
+    "val" : 540
+  }, {
+    "id" : 55,
+    "val" : 550
+  }, {
+    "id" : 56,
+    "val" : 560
+  }, {
+    "id" : 57,
+    "val" : 570
+  }, {
+    "id" : 58,
+    "val" : 580
+  }, {
+    "id" : 59,
+    "val" : 590
+  }, {
+    "id" : 60,
+    "val" : 600
+  }, {
+    "id" : 61,
+    "val" : 610
+  }, {
+    "id" : 62,
+    "val" : 620
+  }, {
+    "id" : 63,
+    "val" : 630
+  }, {
+    "id" : 64,
+    "val" : 640
+  }, {
+    "id" : 65,
+    "val" : 650
+  }, {
+    "id" : 66,
+    "val" : 660
+  }, {
+    "id" : 67,
+    "val" : 670
+  }, {
+    "id" : 68,
+    "val" : 680
+  }, {
+    "id" : 69,
+    "val" : 690
+  }, {
+    "id" : 70,
+    "val" : 700
+  }, {
+    "id" : 71,
+    "val" : 710
+  }, {
+    "id" : 72,
+    "val" : 720
+  }, {
+    "id" : 73,
+    "val" : 730
+  }, {
+    "id" : 74,
+    "val" : 740
+  }, {
+    "id" : 75,
+    "val" : 750
+  }, {
+    "id" : 76,
+    "val" : 760
+  }, {
+    "id" : 77,
+    "val" : 770
+  }, {
+    "id" : 78,
+    "val" : 780
+  }, {
+    "id" : 79,
+    "val" : 790
+  }, {
+    "id" : 80,
+    "val" : 800
+  }, {
+    "id" : 81,
+    "val" : 810
+  }, {
+    "id" : 82,
+    "val" : 820
+  }, {
+    "id" : 83,
+    "val" : 830
+  }, {
+    "id" : 84,
+    "val" : 840
+  }, {
+    "id" : 85,
+    "val" : 850
+  }, {
+    "id" : 86,
+    "val" : 860
+  }, {
+    "id" : 87,
+    "val" : 870
+  }, {
+    "id" : 88,
+    "val" : 880
+  }, {
+    "id" : 89,
+    "val" : 890
+  }, {
+    "id" : 90,
+    "val" : 900
+  }, {
+    "id" : 91,
+    "val" : 910
+  }, {
+    "id" : 92,
+    "val" : 920
+  }, {
+    "id" : 93,
+    "val" : 930
+  }, {
+    "id" : 94,
+    "val" : 940
+  }, {
+    "id" : 95,
+    "val" : 950
+  }, {
+    "id" : 96,
+    "val" : 960
+  }, {
+    "id" : 97,
+    "val" : 970
+  }, {
+    "id" : 98,
+    "val" : 980
+  }, {
+    "id" : 99,
+    "val" : 990
+  }, {
+    "id" : 100,
+    "val" : 1000
+  }, {
+    "id" : 101,
+    "val" : 1010
+  }, {
+    "id" : 102,
+    "val" : 1020
+  }, {
+    "id" : 103,
+    "val" : 1030
+  }, {
+    "id" : 104,
+    "val" : 1040
+  }, {
+    "id" : 105,
+    "val" : 1050
+  }, {
+    "id" : 106,
+    "val" : 1060
+  }, {
+    "id" : 107,
+    "val" : 1070
+  }, {
+    "id" : 108,
+    "val" : 1080
+  }, {
+    "id" : 109,
+    "val" : 1090
+  }, {
+    "id" : 110,
+    "val" : 1100
+  }, {
+    "id" : 111,
+    "val" : 1110
+  }, {
+    "id" : 112,
+    "val" : 1120
+  }, {
+    "id" : 113,
+    "val" : 1130
+  }, {
+    "id" : 114,
+    "val" : 1140
+  }, {
+    "id" : 115,
+    "val" : 1150
+  }, {
+    "id" : 116,
+    "val" : 1160
+  }, {
+    "id" : 117,
+    "val" : 1170
+  }, {
+    "id" : 118,
+    "val" : 1180
+  }, {
+    "id" : 119,
+    "val" : 1190
+  }, {
+    "id" : 120,
+    "val" : 1200
+  }, {
+    "id" : 121,
+    "val" : 1210
+  }, {
+    "id" : 122,
+    "val" : 1220
+  }, {
+    "id" : 123,
+    "val" : 1230
+  }, {
+    "id" : 124,
+    "val" : 1240
+  }, {
+    "id" : 125,
+    "val" : 1250
+  }, {
+    "id" : 126,
+    "val" : 1260
+  }, {
+    "id" : 127,
+    "val" : 1270
+  }, {
+    "id" : 128,
+    "val" : 1280
+  }, {
+    "id" : 129,
+    "val" : 1290
+  }, {
+    "id" : 130,
+    "val" : 1300
+  }, {
+    "id" : 131,
+    "val" : 1310
+  }, {
+    "id" : 132,
+    "val" : 1320
+  }, {
+    "id" : 133,
+    "val" : 1330
+  }, {
+    "id" : 134,
+    "val" : 1340
+  }, {
+    "id" : 135,
+    "val" : 1350
+  }, {
+    "id" : 136,
+    "val" : 1360
+  }, {
+    "id" : 137,
+    "val" : 1370
+  }, {
+    "id" : 138,
+    "val" : 1380
+  }, {
+    "id" : 139,
+    "val" : 1390
+  }, {
+    "id" : 140,
+    "val" : 1400
+  }, {
+    "id" : 141,
+    "val" : 1410
+  }, {
+    "id" : 142,
+    "val" : 1420
+  }, {
+    "id" : 143,
+    "val" : 1430
+  }, {
+    "id" : 144,
+    "val" : 1440
+  }, {
+    "id" : 145,
+    "val" : 1450
+  }, {
+    "id" : 146,
+    "val" : 1460
+  }, {
+    "id" : 147,
+    "val" : 1470
+  }, {
+    "id" : 148,
+    "val" : 1480
+  }, {
+    "id" : 149,
+    "val" : 1490
+  }, {
+    "id" : 150,
+    "val" : 1500
+  }, {
+    "id" : 151,
+    "val" : 1510
+  }, {
+    "id" : 152,
+    "val" : 1520
+  }, {
+    "id" : 153,
+    "val" : 1530
+  }, {
+    "id" : 154,
+    "val" : 1540
+  }, {
+    "id" : 155,
+    "val" : 1550
+  }, {
+    "id" : 156,
+    "val" : 1560
+  }, {
+    "id" : 157,
+    "val" : 1570
+  }, {
+    "id" : 158,
+    "val" : 1580
+  }, {
+    "id" : 159,
+    "val" : 1590
+  }, {
+    "id" : 160,
+    "val" : 1600
+  }, {
+    "id" : 161,
+    "val" : 1610
+  }, {
+    "id" : 162,
+    "val" : 1620
+  }, {
+    "id" : 163,
+    "val" : 1630
+  }, {
+    "id" : 164,
+    "val" : 1640
+  }, {
+    "id" : 165,
+    "val" : 1650
+  }, {
+    "id" : 166,
+    "val" : 1660
+  }, {
+    "id" : 167,
+    "val" : 1670
+  }, {
+    "id" : 168,
+    "val" : 1680
+  }, {
+    "id" : 169,
+    "val" : 1690
+  }, {
+    "id" : 170,
+    "val" : 1700
+  }, {
+    "id" : 171,
+    "val" : 1710
+  }, {
+    "id" : 172,
+    "val" : 1720
+  }, {
+    "id" : 173,
+    "val" : 1730
+  }, {
+    "id" : 174,
+    "val" : 1740
+  }, {
+    "id" : 175,
+    "val" : 1750
+  }, {
+    "id" : 176,
+    "val" : 1760
+  }, {
+    "id" : 177,
+    "val" : 1770
+  }, {
+    "id" : 178,
+    "val" : 1780
+  }, {
+    "id" : 179,
+    "val" : 1790
+  }, {
+    "id" : 180,
+    "val" : 1800
+  }, {
+    "id" : 181,
+    "val" : 1810
+  }, {
+    "id" : 182,
+    "val" : 1820
+  }, {
+    "id" : 183,
+    "val" : 1830
+  }, {
+    "id" : 184,
+    "val" : 1840
+  }, {
+    "id" : 185,
+    "val" : 1850
+  }, {
+    "id" : 186,
+    "val" : 1860
+  }, {
+    "id" : 187,
+    "val" : 1870
+  }, {
+    "id" : 188,
+    "val" : 1880
+  }, {
+    "id" : 189,
+    "val" : 1890
+  }, {
+    "id" : 190,
+    "val" : 1900
+  }, {
+    "id" : 191,
+    "val" : 1910
+  }, {
+    "id" : 192,
+    "val" : 1920
+  }, {
+    "id" : 193,
+    "val" : 1930
+  }, {
+    "id" : 194,
+    "val" : 1940
+  }, {
+    "id" : 195,
+    "val" : 1950
+  }, {
+    "id" : 196,
+    "val" : 1960
+  }, {
+    "id" : 197,
+    "val" : 1970
+  }, {
+    "id" : 198,
+    "val" : 1980
+  }, {
+    "id" : 199,
+    "val" : 1990
+  }, {
+    "id" : 200,
+    "val" : 2000
+  }, {
+    "id" : 201,
+    "val" : 2010
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 201 rows: the first line (after '@') names the columns, then one row per line.\n\nData (201 rows):\n@id,val\n1,10\n2,20\n3,30\n4,40\n5,50\n6,60\n7,70\n8,80\n9,90\n10,100\n11,110\n12,120\n13,130\n14,140\n15,150\n16,160\n17,170\n18,180\n19,190\n20,200\n21,210\n22,220\n23,230\n24,240\n25,250\n26,260\n27,270\n28,280\n29,290\n30,300\n31,310\n32,320\n33,330\n34,340\n35,350\n36,360\n37,370\n38,380\n39,390\n40,400\n41,410\n42,420\n43,430\n44,440\n45,450\n46,460\n47,470\n48,480\n49,490\n50,500\n51,510\n52,520\n53,530\n54,540\n55,550\n56,560\n57,570\n58,580\n59,590\n60,600\n61,610\n62,620\n63,630\n64,640\n65,650\n66,660\n67,670\n68,680\n69,690\n70,700\n71,710\n72,720\n73,730\n74,740\n75,750\n76,760\n77,770\n78,780\n79,790\n80,800\n81,810\n82,820\n83,830\n84,840\n85,850\n86,860\n87,870\n88,880\n89,890\n90,900\n91,910\n92,920\n93,930\n94,940\n95,950\n96,960\n97,970\n98,980\n99,990\n100,1000\n101,1010\n102,1020\n103,1030\n104,1040\n105,1050\n106,1060\n107,1070\n108,1080\n109,1090\n110,1100\n111,1110\n112,1120\n113,1130\n114,1140\n115,1150\n116,1160\n117,1170\n118,1180\n119,1190\n120,1200\n121,1210\n122,1220\n123,1230\n124,1240\n125,1250\n126,1260\n127,1270\n128,1280\n129,1290\n130,1300\n131,1310\n132,1320\n133,1330\n134,1340\n135,1350\n136,1360\n137,1370\n138,1380\n139,1390\n140,1400\n141,1410\n142,1420\n143,1430\n144,1440\n145,1450\n146,1460\n147,1470\n148,1480\n149,1490\n150,1500\n151,1510\n152,1520\n153,1530\n154,1540\n155,1550\n156,1560\n157,1570\n158,1580\n159,1590\n160,1600\n161,1610\n162,1620\n163,1630\n164,1640\n165,1650\n166,1660\n167,1670\n168,1680\n169,1690\n170,1700\n171,1710\n172,1720\n173,1730\n174,1740\n175,1750\n176,1760\n177,1770\n178,1780\n179,1790\n180,1800\n181,1810\n182,1820\n183,1830\n184,1840\n185,1850\n186,1860\n187,1870\n188,1880\n189,1890\n190,1900\n191,1910\n192,1920\n193,1930\n194,1940\n195,1950\n196,1960\n197,1970\n198,1980\n199,1990\n200,2000\n201,2010\n\nQuestion: How many rows have val > 5?"
+}, {
+  "name" : "no_id_column_not_grounded",
+  "question" : "How many items are red?",
+  "data" : [ {
+    "color" : "blue",
+    "size" : "M",
+    "weight" : 11
+  }, {
+    "color" : "red",
+    "size" : "M",
+    "weight" : 12
+  }, {
+    "color" : "blue",
+    "size" : "M",
+    "weight" : 13
+  }, {
+    "color" : "red",
+    "size" : "M",
+    "weight" : 14
+  }, {
+    "color" : "blue",
+    "size" : "M",
+    "weight" : 15
+  }, {
+    "color" : "red",
+    "size" : "M",
+    "weight" : 16
+  }, {
+    "color" : "blue",
+    "size" : "M",
+    "weight" : 17
+  }, {
+    "color" : "red",
+    "size" : "M",
+    "weight" : 18
+  }, {
+    "color" : "blue",
+    "size" : "M",
+    "weight" : 19
+  }, {
+    "color" : "red",
+    "size" : "M",
+    "weight" : 20
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line. 'col=V' means every row has value V; that column is not repeated in the rows.\n\nData (10 rows):\n@color,size=M,weight\nblue,11\nred,12\nblue,13\nred,14\nblue,15\nred,16\nblue,17\nred,18\nblue,19\nred,20\n\nQuestion: How many items are red?"
+}, {
+  "name" : "custom_id_column_sku",
+  "question" : "How many items have price > 10?",
+  "data" : [ {
+    "sku" : "SKU-1001",
+    "qty" : 1
+  }, {
+    "sku" : "SKU-1002",
+    "qty" : 2
+  }, {
+    "sku" : "SKU-1003",
+    "qty" : 3
+  }, {
+    "sku" : "SKU-1004",
+    "qty" : 4
+  }, {
+    "sku" : "SKU-1005",
+    "qty" : 5
+  }, {
+    "sku" : "SKU-1006",
+    "qty" : 6
+  }, {
+    "sku" : "SKU-1007",
+    "qty" : 7
+  }, {
+    "sku" : "SKU-1008",
+    "qty" : 8
+  }, {
+    "sku" : "SKU-1009",
+    "qty" : 9
+  }, {
+    "sku" : "SKU-10010",
+    "qty" : 10
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : "sku",
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@sku,qty\nSKU-1001,1\nSKU-1002,2\nSKU-1003,3\nSKU-1004,4\nSKU-1005,5\nSKU-1006,6\nSKU-1007,7\nSKU-1008,8\nSKU-1009,9\nSKU-10010,10\n\nQuestion: How many items have price > 10? First list the sku of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "error_id_column_missing",
+  "question" : "How many items have price > 10?",
+  "data" : [ {
+    "sku" : "SKU-1001",
+    "qty" : 1
+  }, {
+    "sku" : "SKU-1002",
+    "qty" : 2
+  }, {
+    "sku" : "SKU-1003",
+    "qty" : 3
+  }, {
+    "sku" : "SKU-1004",
+    "qty" : 4
+  }, {
+    "sku" : "SKU-1005",
+    "qty" : 5
+  }, {
+    "sku" : "SKU-1006",
+    "qty" : 6
+  }, {
+    "sku" : "SKU-1007",
+    "qty" : 7
+  }, {
+    "sku" : "SKU-1008",
+    "qty" : 8
+  }, {
+    "sku" : "SKU-1009",
+    "qty" : 9
+  }, {
+    "sku" : "SKU-10010",
+    "qty" : 10
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : "missing",
+    "ground_max_rows" : 200
+  },
+  "error" : "id_column"
+}, {
+  "name" : "id_duplicate_fallback",
+  "question" : "How many users are active?",
+  "data" : [ {
+    "id" : 1,
+    "user_id" : "UID_1",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_2",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_3",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_4",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_5",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_6",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_7",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_8",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_9",
+    "active" : true
+  }, {
+    "id" : 1,
+    "user_id" : "UID_10",
+    "active" : true
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line. 'col=V' means every row has value V; that column is not repeated in the rows.\n\nData (10 rows):\n@id=1,user_id,active=true\nUID_1\nUID_2\nUID_3\nUID_4\nUID_5\nUID_6\nUID_7\nUID_8\nUID_9\nUID_10\n\nQuestion: How many users are active? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "nested_payload_grounded",
+  "question" : "How many users live in Paris?",
+  "data" : [ {
+    "id" : "N1",
+    "loc" : {
+      "city" : "Berlin"
+    }
+  }, {
+    "id" : "N2",
+    "loc" : {
+      "city" : "Paris"
+    }
+  }, {
+    "id" : "N3",
+    "loc" : {
+      "city" : "Berlin"
+    }
+  }, {
+    "id" : "N4",
+    "loc" : {
+      "city" : "Paris"
+    }
+  }, {
+    "id" : "N5",
+    "loc" : {
+      "city" : "Berlin"
+    }
+  }, {
+    "id" : "N6",
+    "loc" : {
+      "city" : "Paris"
+    }
+  }, {
+    "id" : "N7",
+    "loc" : {
+      "city" : "Berlin"
+    }
+  }, {
+    "id" : "N8",
+    "loc" : {
+      "city" : "Paris"
+    }
+  }, {
+    "id" : "N9",
+    "loc" : {
+      "city" : "Berlin"
+    }
+  }, {
+    "id" : "N10",
+    "loc" : {
+      "city" : "Paris"
+    }
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a table of 10 rows, one per line after the '@' header line. Each row's cells, in order: id, city.\n\nData (10 rows):\n@id,loc{city}\nN1,Berlin\nN2,Paris\nN3,Berlin\nN4,Paris\nN5,Berlin\nN6,Paris\nN7,Berlin\nN8,Paris\nN9,Berlin\nN10,Paris\n\nQuestion: How many users live in Paris? First list the id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "single_object_not_grounded",
+  "question" : "How many users are active?",
+  "data" : {
+    "id" : "SINGLE_1",
+    "name" : "Standalone"
+  },
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 1 row: the first line (after '@') names the columns, then one row per line. 'col=V' means every row has value V; that column is not repeated in the rows.\n\nData:\n@=id,name\nSINGLE_1,Standalone\n\nQuestion: How many users are active?"
+}, {
+  "name" : "json_fallback_not_grounded",
+  "question" : "How many numbers are greater than 1?",
+  "data" : [ 1, 2, 3, 4, 5 ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "JDogo: '@' header (^P prefix, $S suffix), rows newline-separated, '~' null.\n\nData:\n[1,2,3,4,5]\n\nQuestion: How many numbers are greater than 1?"
+}, {
+  "name" : "fix1_quoted_value_case",
+  "question" : "How many rows have sku \"SKU-1001\"?",
+  "data" : [ {
+    "sku" : "SKU-1001",
+    "qty" : 1
+  }, {
+    "sku" : "SKU-1002",
+    "qty" : 2
+  }, {
+    "sku" : "SKU-1003",
+    "qty" : 3
+  }, {
+    "sku" : "SKU-1004",
+    "qty" : 4
+  }, {
+    "sku" : "SKU-1005",
+    "qty" : 5
+  }, {
+    "sku" : "SKU-1006",
+    "qty" : 6
+  }, {
+    "sku" : "SKU-1007",
+    "qty" : 7
+  }, {
+    "sku" : "SKU-1008",
+    "qty" : 8
+  }, {
+    "sku" : "SKU-1009",
+    "qty" : 9
+  }, {
+    "sku" : "SKU-10010",
+    "qty" : 10
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : "sku",
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@sku,qty\nSKU-1001,1\nSKU-1002,2\nSKU-1003,3\nSKU-1004,4\nSKU-1005,5\nSKU-1006,6\nSKU-1007,7\nSKU-1008,8\nSKU-1009,9\nSKU-10010,10\n\nQuestion: How many rows have sku \"SKU-1001\"? First list the sku of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+}, {
+  "name" : "boolean_id_not_unique",
+  "question" : "How many rows have val > 2?",
+  "data" : [ {
+    "id" : false,
+    "val" : 1
+  }, {
+    "id" : true,
+    "val" : 2
+  }, {
+    "id" : false,
+    "val" : 3
+  }, {
+    "id" : true,
+    "val" : 4
+  }, {
+    "id" : false,
+    "val" : 5
+  } ],
+  "options" : {
+    "grounded" : true,
+    "id_column" : null,
+    "ground_max_rows" : 200
+  },
+  "prompt" : "Data is a CSV table of 5 rows: the first line (after '@') names the columns, then one row per line.\n\nData (5 rows):\n@id,val\nfalse,1\ntrue,2\nfalse,3\ntrue,4\nfalse,5\n\nQuestion: How many rows have val > 2?"
+}, {
+  "name" : "parse_bold_count",
+  "answer_text" : "**Count: 7**",
+  "parsed" : {
+    "count" : 7,
+    "ids" : [ ],
+    "consistent" : false
+  }
+}, {
+  "name" : "parse_tx_ids_consistent",
+  "answer_text" : "TX_1, TX_2\nCount: 2",
+  "parsed" : {
+    "count" : 2,
+    "ids" : [ "TX_1", "TX_2" ],
+    "consistent" : true
+  }
+}, {
+  "name" : "parse_tx_ids_inconsistent",
+  "answer_text" : "TX_1, TX_2\nCount: 3",
+  "parsed" : {
+    "count" : 3,
+    "ids" : [ "TX_1", "TX_2" ],
+    "consistent" : false
+  }
+}, {
+  "name" : "parse_no_count",
+  "answer_text" : "I think 5",
+  "parsed" : {
+    "count" : null,
+    "ids" : [ ],
+    "consistent" : false
+  }
+}, {
+  "name" : "parse_matching_ids_label",
+  "answer_text" : "Matching IDs: TX_1, TX_2\n\nCount: 2",
+  "parsed" : {
+    "count" : 2,
+    "ids" : [ "TX_1", "TX_2" ],
+    "consistent" : true
+  }
+} ]
