@@ -3907,7 +3907,7 @@
     "name": "parse_answer_guard_mixed",
     "type": "parse_answer",
     "text": "NEED_ROWS\ncount where dept = \"Legal\"",
-    "expected_expression": "count where dept = \"Legal\""
+    "expected_expression": null
   },
   {
     "name": "eval_f1_too_long",
@@ -4767,7 +4767,7 @@
     }
   },
   {
-    "name": "eval_group_by_count_tie_break",
+    "name": "eval_group_by_tie_top",
     "type": "eval",
     "expression": "group by dept with count",
     "data": [
@@ -4821,9 +4821,9 @@
       }
     ],
     "expected": {
-      "ok": true,
-      "value": "Engineering",
-      "error_contains": null
+      "ok": false,
+      "value": null,
+      "error_contains": "Tie between groups"
     }
   },
   {
@@ -4848,6 +4848,14 @@
         "role": "Junior"
       },
       {
+        "dept": "Engineering",
+        "id": 7,
+        "salary": 100000.0,
+        "active": true,
+        "name": "George",
+        "role": "Staff"
+      },
+      {
         "dept": "Legal",
         "id": 3,
         "salary": 180000.0,
@@ -4862,6 +4870,14 @@
         "active": true,
         "name": "Diana",
         "role": "Analyst"
+      },
+      {
+        "dept": "Legal",
+        "id": 8,
+        "salary": 70000.0,
+        "active": false,
+        "name": "Hannah",
+        "role": "Clerk"
       },
       {
         "dept": "Sales",
@@ -5269,5 +5285,306 @@
     "type": "parse_answer",
     "text": "bottom group by dept with sum(salary)",
     "expected_expression": "bottom group by dept with sum(salary)"
+  },
+  {
+    "name": "eval_group_by_tie_bottom",
+    "type": "eval",
+    "expression": "bottom group by dept with count",
+    "data": [
+      {
+        "dept": "A",
+        "count": 1
+      },
+      {
+        "dept": "B",
+        "count": 1
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "value": null,
+      "error_contains": "Tie between groups"
+    }
+  },
+  {
+    "name": "eval_group_by_no_tie",
+    "type": "eval",
+    "expression": "group by dept with count",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Engineering",
+        "id": 7,
+        "salary": 100000.0,
+        "active": true,
+        "name": "George",
+        "role": "Staff"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Engineering",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_group_by_bottom_no_tie",
+    "type": "eval",
+    "expression": "bottom group by dept with count",
+    "data": [
+      {
+        "dept": "Engineering"
+      },
+      {
+        "dept": "Engineering"
+      },
+      {
+        "dept": "Engineering"
+      },
+      {
+        "dept": "Legal"
+      },
+      {
+        "dept": "Legal"
+      },
+      {
+        "dept": "Sales"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Sales",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_condition_by",
+    "type": "eval",
+    "expression": "count where by = 1",
+    "data": [
+      {
+        "by": 1,
+        "top": 10.0,
+        "distinct": 5,
+        "group": "G1",
+        "with": "W1",
+        "bottom": 100
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 1.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_agg_top",
+    "type": "eval",
+    "expression": "sum(top)",
+    "data": [
+      {
+        "by": 1,
+        "top": 10.0,
+        "distinct": 5,
+        "group": "G1",
+        "with": "W1",
+        "bottom": 100
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 10.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_distinct",
+    "type": "eval",
+    "expression": "count where distinct = 5",
+    "data": [
+      {
+        "by": 1,
+        "top": 10.0,
+        "distinct": 5,
+        "group": "G1",
+        "with": "W1",
+        "bottom": 100
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 1.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_group",
+    "type": "eval",
+    "expression": "count where group = \"G1\"",
+    "data": [
+      {
+        "by": 1,
+        "top": 10.0,
+        "distinct": 5,
+        "group": "G1",
+        "with": "W1",
+        "bottom": 100
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 1.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_with",
+    "type": "eval",
+    "expression": "count where with = \"W1\"",
+    "data": [
+      {
+        "by": 1,
+        "top": 10.0,
+        "distinct": 5,
+        "group": "G1",
+        "with": "W1",
+        "bottom": 100
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 1.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_bottom",
+    "type": "eval",
+    "expression": "count where bottom = 100",
+    "data": [
+      {
+        "by": 1,
+        "top": 10.0,
+        "distinct": 5,
+        "group": "G1",
+        "with": "W1",
+        "bottom": 100
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 1.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_as_group_key_group",
+    "type": "eval",
+    "expression": "group by group with count",
+    "data": [
+      {
+        "group": "A"
+      },
+      {
+        "group": "A"
+      },
+      {
+        "group": "B"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "A",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_as_group_key_by",
+    "type": "eval",
+    "expression": "group by by with count",
+    "data": [
+      {
+        "by": "X"
+      },
+      {
+        "by": "X"
+      },
+      {
+        "by": "Y"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "X",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_keyword_col_as_group_key_distinct",
+    "type": "eval",
+    "expression": "group by distinct with count",
+    "data": [
+      {
+        "distinct": "D1"
+      },
+      {
+        "distinct": "D1"
+      },
+      {
+        "distinct": "D2"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "D1",
+      "error_contains": null
+    }
   }
 ]
