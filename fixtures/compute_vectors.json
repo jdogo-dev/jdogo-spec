@@ -4585,5 +4585,689 @@
       "value": 7.0,
       "error_contains": null
     }
+  },
+  {
+    "name": "eval_count_distinct_basic",
+    "type": "eval",
+    "expression": "count distinct(dept)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 3.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_count_distinct_parens",
+    "type": "eval",
+    "expression": "count(distinct dept)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 3.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_count_distinct_where",
+    "type": "eval",
+    "expression": "count distinct(dept) where active = false",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 2.0,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_group_by_count_tie_break",
+    "type": "eval",
+    "expression": "group by dept with count",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Engineering",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_group_by_count_where",
+    "type": "eval",
+    "expression": "group by dept with count where active = false",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Legal",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_group_by_sum",
+    "type": "eval",
+    "expression": "group by dept with sum(salary)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Legal",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_group_by_avg",
+    "type": "eval",
+    "expression": "group by dept with avg(salary)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Legal",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_group_by_bottom",
+    "type": "eval",
+    "expression": "bottom group by dept with sum(salary)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Sales",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_group_by_top",
+    "type": "eval",
+    "expression": "top group by dept with sum(salary)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Legal",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_error_distinct_bare",
+    "type": "eval",
+    "expression": "distinct(dept)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "value": null,
+      "error_contains": "Expected aggregate function"
+    }
+  },
+  {
+    "name": "eval_error_group_by_unsupported_agg",
+    "type": "eval",
+    "expression": "group by dept with min(salary)",
+    "data": [
+      {
+        "dept": "Engineering",
+        "id": 1,
+        "salary": 150000.0,
+        "active": true,
+        "name": "Alice",
+        "role": "Lead"
+      },
+      {
+        "dept": "Engineering",
+        "id": 2,
+        "salary": 90000.0,
+        "active": true,
+        "name": "Bob",
+        "role": "Junior"
+      },
+      {
+        "dept": "Legal",
+        "id": 3,
+        "salary": 180000.0,
+        "active": false,
+        "name": "Charlie",
+        "role": "Director"
+      },
+      {
+        "dept": "Legal",
+        "id": 4,
+        "salary": 85000.0,
+        "active": true,
+        "name": "Diana",
+        "role": "Analyst"
+      },
+      {
+        "dept": "Sales",
+        "id": 5,
+        "salary": 120000.0,
+        "active": false,
+        "name": "Evan",
+        "role": "Manager"
+      },
+      {
+        "dept": "Sales",
+        "id": 6,
+        "salary": 110000.0,
+        "active": true,
+        "name": "Fiona",
+        "role": "Lead"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "value": null,
+      "error_contains": "group by only supports count, sum, avg"
+    }
+  },
+  {
+    "name": "parse_answer_count_distinct",
+    "type": "parse_answer",
+    "text": "count distinct(department)",
+    "expected_expression": "count distinct(department)"
+  },
+  {
+    "name": "parse_answer_group_by",
+    "type": "parse_answer",
+    "text": "group by dept with count",
+    "expected_expression": "group by dept with count"
+  },
+  {
+    "name": "parse_answer_top_group_by",
+    "type": "parse_answer",
+    "text": "top group by dept with count",
+    "expected_expression": "top group by dept with count"
+  },
+  {
+    "name": "parse_answer_bottom_group_by",
+    "type": "parse_answer",
+    "text": "bottom group by dept with sum(salary)",
+    "expected_expression": "bottom group by dept with sum(salary)"
   }
 ]
