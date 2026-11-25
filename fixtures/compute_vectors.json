@@ -3823,13 +3823,49 @@
     "name": "parse_answer_06",
     "type": "parse_answer",
     "text": "count where dept = \"Legal\" (This filters legal staff)",
-    "expected_expression": "count where dept = \"Legal\""
+    "expected_expression": null
   },
   {
     "name": "parse_answer_07",
     "type": "parse_answer",
     "text": "The answer is count where dept = \"Legal\".",
-    "expected_expression": "count where dept = \"Legal\""
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_reject_prose_count_1",
+    "type": "parse_answer",
+    "text": "We need to count the rows.",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_reject_prose_count_2",
+    "type": "parse_answer",
+    "text": "I will count them manually",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_reject_prose_max",
+    "type": "parse_answer",
+    "text": "Use max(amount) to find it",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_reject_trailing_and",
+    "type": "parse_answer",
+    "text": "count where a = 1 and",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_reject_unmatched_paren",
+    "type": "parse_answer",
+    "text": "count where a = 1)",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_reject_subtraction",
+    "type": "parse_answer",
+    "text": "count where status = \"SETTLED\" - count where status = \"FAILED\"",
+    "expected_expression": null
   },
   {
     "name": "parse_answer_08",
@@ -3848,6 +3884,30 @@
     "type": "parse_answer",
     "text": "I cannot answer this question.",
     "expected_expression": null
+  },
+  {
+    "name": "parse_answer_guard_need_rows",
+    "type": "parse_answer",
+    "text": "NEED_ROWS",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_guard_need_rows_dot",
+    "type": "parse_answer",
+    "text": "NEED_ROWS.",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_guard_need_rows_backticks",
+    "type": "parse_answer",
+    "text": "`NEED_ROWS`",
+    "expected_expression": null
+  },
+  {
+    "name": "parse_answer_guard_mixed",
+    "type": "parse_answer",
+    "text": "NEED_ROWS\ncount where dept = \"Legal\"",
+    "expected_expression": "count where dept = \"Legal\""
   },
   {
     "name": "eval_f1_too_long",
