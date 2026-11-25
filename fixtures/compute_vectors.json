@@ -5586,5 +5586,65 @@
       "value": "D1",
       "error_contains": null
     }
+  },
+  {
+    "name": "eval_top_1_group_by",
+    "type": "eval",
+    "expression": "top 1 group by dept with count",
+    "data": [
+      { "dept": "Engineering" },
+      { "dept": "Engineering" },
+      { "dept": "Product" }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Engineering",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_bottom_1_group_by",
+    "type": "eval",
+    "expression": "bottom 1 group by dept with count",
+    "data": [
+      { "dept": "Engineering" },
+      { "dept": "Engineering" },
+      { "dept": "Product" }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Product",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_filter_first_group_by",
+    "type": "eval",
+    "expression": "count where active = true group by dept",
+    "data": [
+      { "dept": "Engineering", "active": true },
+      { "dept": "Engineering", "active": true },
+      { "dept": "Product", "active": true },
+      { "dept": "Product", "active": false }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Engineering",
+      "error_contains": null
+    }
+  },
+  {
+    "name": "reject_top_3_group_by",
+    "type": "eval",
+    "expression": "top 3 group by dept with count",
+    "data": [
+      { "dept": "Engineering" },
+      { "dept": "Product" }
+    ],
+    "expected": {
+      "ok": false,
+      "value": null,
+      "error_contains": "group by only supports top/bottom 1"
+    }
   }
 ]
