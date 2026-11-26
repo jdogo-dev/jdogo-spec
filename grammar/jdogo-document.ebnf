@@ -1,0 +1,45 @@
+(* JDogo 2.0 document format: grammar of what the document codecs write and read.
+   Companion to ../SPEC_2.0.md, which gives the meaning of each part and the rules a grammar cannot state
+   (cell counts, writer checks, limits). Reference implementation: jdogo-core DocCodec.
+   Notation: W3C EBNF. "eol" is "\n" or "\r\n". *)
+
+Document      ::= Table | Single | Keyed | Matrix | Records | Inline
+Table         ::= "@" Fields ( eol Row )*
+Single        ::= "@=" Fields eol Row
+Keyed         ::= "@{}" Fields ( eol Key "," Row )*         (* the ',' after the key is present whenever there are cells *)
+Matrix        ::= "@[]" ( eol Scalar ( "," Scalar )* )+
+Records       ::= "@:" Name ( "," Name )* ( eol RecordRow )*  (* AI prompt layout, see SPEC_2.0.md section 7 *)
+
+(* ---- header ---- *)
+Fields        ::= Field ( "," Field )*
+Field         ::= Name Form?
+Name          ::= Quoted | BareName
+BareName      ::= [^{[?=@+^$,}"#x0A#x0D]+                   (* names holding , [ ] { } ( ) " \ ; = : @ ? + ^ $ are quoted *)
+Form          ::= "{" Fields "}"                             (* nested object, cells inline in the row *)
+                | "?{" Fields "}"                            (* nested object written as ( ... ), ~ or empty *)
+                | "[]{" Fields "}"                           (* list of objects: items separated by ';' *)
+                | "[]?{" Fields "}"                          (* list of wrapped items: (...) or ~ *)
+                | "=" Inline                                 (* constant *)
+                | "@" Raw ( ";" Raw )*                       (* dictionary *)
+                | Affix+ "+"?                                (* prefix / suffix, optional difference *)
+                | "+"                                        (* whole-number differences *)
+Affix         ::= "^" Raw | "$" Raw
+
+(* ---- rows ---- *)
+Row           ::= Cell ( "," Cell )*                         (* exactly one cell per non-constant field, flattened *)
+Cell          ::= "" | "~" | "^" | Inline | Wrapped | ItemList
+Wrapped       ::= "(" Row ")"
+ItemList      ::= "[" ( Item ( ";" Item )* )? "]"
+Item          ::= Row | Wrapped | "~"
+Key           ::= Quoted | Raw
+
+(* ---- inline values ---- *)
+Inline        ::= Scalar | List | Object
+List          ::= "[" ( Inline ( ( "," | ";" ) Inline )* )? "]"   (* ',' is written; ';' is accepted *)
+Object        ::= "{" ( Pair ( "," Pair )* )? "}"
+Pair          ::= ( Quoted | [^:]+ ) ":" Inline
+Scalar        ::= "~" | "true" | "false" | Number | Quoted | Bare
+Number        ::= "-"? ( [0-9]+ ( "." [0-9]+ )? | "." [0-9]+ ) ( [eE] [+-]? [0-9]+ )?
+Quoted        ::= '"' ( [^"\#x00-#x1F] | "\" ( ["\/bfnrt] | "u" [0-9a-fA-F]{4} ) )* '"'
+Bare          ::= [^,\]};"#x0A#x0D]+                          (* not a keyword, not number-like, not empty *)
+Raw           ::= Quoted | [^,\]};#x0A#x0D]+
