@@ -1,3 +1,7 @@
+(* NOTE (2026-11-26): this grammar describes the JDogo 1.x compact format (cells separated by '|') and the
+   '!JDOGO/' envelope. The JDogo 2.0 document format, which the SDKs' document codecs write, is in
+   jdogo-document.ebnf and ../SPEC_2.0.md. *)
+
 (* =========================================================================
    JDOGO 2.0 FORMAL WIRE GRAMMAR (W3C-compliant EBNF)
    Specification: Efficient Structured Data Serialization & AI Context Engine
