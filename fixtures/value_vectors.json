@@ -1,0 +1,330 @@
+{
+ "note": "Standalone values (encodeValue) and JSON whitespace rules. Standalone encodings come from the Java codec; every SDK must write the same text and read every decode case to the expected value.",
+ "standalone": [
+  {
+   "name": "starts_with_at",
+   "spec": [
+    "2.1"
+   ],
+   "value": "@end",
+   "standalone": "\"@end\""
+  },
+  {
+   "name": "starts_with_at_word",
+   "spec": [
+    "2.1"
+   ],
+   "value": "@x",
+   "standalone": "\"@x\""
+  },
+  {
+   "name": "keyword_true",
+   "spec": [
+    "2.2"
+   ],
+   "value": "true",
+   "standalone": "\"true\""
+  },
+  {
+   "name": "keyword_null",
+   "spec": [
+    "2.2"
+   ],
+   "value": "null",
+   "standalone": "\"null\""
+  },
+  {
+   "name": "keyword_tilde",
+   "spec": [
+    "2.2"
+   ],
+   "value": "~",
+   "standalone": "\"~\""
+  },
+  {
+   "name": "keyword_ditto",
+   "spec": [
+    "2.2"
+   ],
+   "value": "^",
+   "standalone": "\"^\""
+  },
+  {
+   "name": "number_like_leading_zero",
+   "spec": [
+    "2.3"
+   ],
+   "value": "007",
+   "standalone": "\"007\""
+  },
+  {
+   "name": "number_like_exponent",
+   "spec": [
+    "2.3"
+   ],
+   "value": "1e5",
+   "standalone": "\"1e5\""
+  },
+  {
+   "name": "number_like_negative",
+   "spec": [
+    "2.3"
+   ],
+   "value": "-42",
+   "standalone": "\"-42\""
+  },
+  {
+   "name": "empty",
+   "spec": [
+    "2.4"
+   ],
+   "value": "",
+   "standalone": "\"\""
+  },
+  {
+   "name": "comma",
+   "spec": [
+    "2.4"
+   ],
+   "value": "a,b",
+   "standalone": "\"a,b\""
+  },
+  {
+   "name": "bracket",
+   "spec": [
+    "2.4"
+   ],
+   "value": "x[y",
+   "standalone": "\"x[y\""
+  },
+  {
+   "name": "quotes",
+   "spec": [
+    "2.4"
+   ],
+   "value": "say \"hi\"",
+   "standalone": "\"say \\\"hi\\\"\""
+  },
+  {
+   "name": "line_break",
+   "spec": [
+    "2.4"
+   ],
+   "value": "line\nbreak",
+   "standalone": "\"line\\nbreak\""
+  },
+  {
+   "name": "leading_space",
+   "spec": [
+    "2.5"
+   ],
+   "value": " lead",
+   "standalone": "\" lead\""
+  },
+  {
+   "name": "trailing_space",
+   "spec": [
+    "2.5"
+   ],
+   "value": "trail ",
+   "standalone": "\"trail \""
+  },
+  {
+   "name": "leading_tab",
+   "spec": [
+    "2.5"
+   ],
+   "value": "\tx",
+   "standalone": "\"\\tx\""
+  },
+  {
+   "name": "plain_text_bare",
+   "spec": [
+    "2.6"
+   ],
+   "value": "plain text",
+   "standalone": "plain text"
+  },
+  {
+   "name": "equals_sign_bare",
+   "spec": [
+    "2.6"
+   ],
+   "value": "a=b",
+   "standalone": "a=b"
+  },
+  {
+   "name": "unicode_bare",
+   "spec": [
+    "2.6"
+   ],
+   "value": "é😀",
+   "standalone": "é😀"
+  },
+  {
+   "name": "table_stays_on_one_line",
+   "spec": [
+    "2.6"
+   ],
+   "value": [
+    {
+     "a": 1
+    },
+    {
+     "a": 2
+    }
+   ],
+   "standalone": "[{a:1},{a:2}]"
+  },
+  {
+   "name": "key_with_edge_space",
+   "spec": [
+    "2.5"
+   ],
+   "value": {
+    " k": 1
+   },
+   "standalone": "{\" k\":1}"
+  }
+ ],
+ "decode": [
+  {
+   "name": "json_spaces_after_separators",
+   "spec": [
+    "3.1"
+   ],
+   "text": "{\"a\": \"x\", \"b\": [1, 2]}",
+   "expected": {
+    "a": "x",
+    "b": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "json_spaces_everywhere",
+   "spec": [
+    "3.1"
+   ],
+   "text": " [ 1 , 2 ,3 ] ",
+   "expected": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "json_indented",
+   "spec": [
+    "3.2"
+   ],
+   "text": "{\n  \"a\": 1,\n  \"b\": [\n    true,\n    null\n  ]\n}",
+   "expected": {
+    "a": 1,
+    "b": [
+     true,
+     null
+    ]
+   }
+  },
+  {
+   "name": "json_indented_list_of_objects",
+   "spec": [
+    "3.2"
+   ],
+   "text": "[\n  {\"id\": 1},\n  {\"id\": 2}\n]",
+   "expected": [
+    {
+     "id": 1
+    },
+    {
+     "id": 2
+    }
+   ]
+  },
+  {
+   "name": "inline_unquoted_spaced",
+   "spec": [
+    "3.1"
+   ],
+   "text": "{a: 1 , b : [ x , y ] }",
+   "expected": {
+    "a": 1,
+    "b": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "table_with_spaces",
+   "spec": [
+    "3.3"
+   ],
+   "text": "@id, name, tags\n1, Ana, [red, blue]\n2 , \"Bo\" , [] ",
+   "expected": [
+    {
+     "id": 1,
+     "name": "Ana",
+     "tags": [
+      "red",
+      "blue"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "Bo",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "internal_spaces_kept",
+   "spec": [
+    "3.4"
+   ],
+   "text": "@a\n  x y  ",
+   "expected": [
+    {
+     "a": "x y"
+    }
+   ]
+  },
+  {
+   "name": "quoted_spaces_kept",
+   "spec": [
+    "3.4"
+   ],
+   "text": "[\" x \", \"y \"]",
+   "expected": [
+    " x ",
+    "y "
+   ]
+  },
+  {
+   "name": "blank_cell_is_absent",
+   "spec": [
+    "3.3"
+   ],
+   "text": "@a,b\n1,   ",
+   "expected": [
+    {
+     "a": 1
+    }
+   ]
+  },
+  {
+   "name": "number_with_spaces",
+   "spec": [
+    "3.1"
+   ],
+   "text": "@n\n 5 ",
+   "expected": [
+    {
+     "n": 5
+    }
+   ]
+  }
+ ]
+}
