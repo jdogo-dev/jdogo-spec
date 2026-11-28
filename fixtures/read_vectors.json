@@ -1,0 +1,125 @@
+{
+ "note": "What the default readers (Python loads, TypeScript parse, the Java mapper) return. 'error' means the reader must raise its normal parse error.",
+ "cases": [
+  {
+   "name": "bom_before_json",
+   "spec": [
+    "10.1"
+   ],
+   "text": "﻿{\"a\":1}",
+   "expected": {
+    "a": 1
+   }
+  },
+  {
+   "name": "bom_before_table",
+   "spec": [
+    "10.1"
+   ],
+   "text": "﻿@a,b\n1,2",
+   "expected": [
+    {
+     "a": 1,
+     "b": 2
+    }
+   ]
+  },
+  {
+   "name": "whitespace_only_is_null",
+   "spec": [
+    "10.2"
+   ],
+   "text": "  \n\t ",
+   "expected": null
+  },
+  {
+   "name": "v1_table_still_loads",
+   "spec": [
+    "10.3"
+   ],
+   "text": "@a,b\n1|x\n2|y",
+   "expected": [
+    {
+     "a": 1,
+     "b": "x"
+    },
+    {
+     "a": 2,
+     "b": "y"
+    }
+   ]
+  },
+  {
+   "name": "v1_empty_list_still_loads",
+   "spec": [
+    "10.3"
+   ],
+   "text": "@empty[]",
+   "expected": []
+  },
+  {
+   "name": "v1_object_literal_still_loads",
+   "spec": [
+    "10.3"
+   ],
+   "text": "@a\n{x=1}",
+   "expected": {
+    "a": {
+     "x": 1
+    }
+   }
+  },
+  {
+   "name": "cut_off_row_is_an_error",
+   "spec": [
+    "10.4"
+   ],
+   "text": "@a,b\n1",
+   "expected": "error"
+  },
+  {
+   "name": "extra_cell_is_an_error",
+   "spec": [
+    "10.4"
+   ],
+   "text": "@a\n1,2",
+   "expected": "error"
+  },
+  {
+   "name": "trailing_comma_is_an_error",
+   "spec": [
+    "10.4"
+   ],
+   "text": "{\"a\":1,}",
+   "expected": "error"
+  },
+  {
+   "name": "empty_list_element_is_an_error",
+   "spec": [
+    "10.4"
+   ],
+   "text": "[1,,2]",
+   "expected": "error"
+  },
+  {
+   "name": "empty_object_value_is_an_error",
+   "spec": [
+    "10.4"
+   ],
+   "text": "{a:}",
+   "expected": "error"
+  },
+  {
+   "name": "keyed_map_keys_ignore_spaces",
+   "spec": [
+    "3.3"
+   ],
+   "text": "@{} a\n k1 , 1",
+   "expected": {
+    "k1": {
+     "a": 1
+    }
+   }
+  }
+ ]
+}
