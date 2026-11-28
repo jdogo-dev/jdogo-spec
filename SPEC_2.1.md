@@ -37,7 +37,7 @@ Any JSON text is a JDogo document and decodes to the same value, however it is f
 
 3.2. Inside `[ ]` and `{ }`, and around a top-level value, line breaks MUST also be ignored, so indented JSON decodes. In a table, a line break outside brackets ends the row. [vector: value_vectors.json#json_indented] [vector: value_vectors.json#json_indented_list_of_objects]
 
-3.3. In table rows and headers, spaces and tabs around cells and names MUST be ignored; a cell holding only whitespace is an empty cell (the field is absent). [vector: value_vectors.json#table_with_spaces] [vector: value_vectors.json#blank_cell_is_absent]
+3.3. In table rows and headers, spaces and tabs around cells, names and keyed-map keys MUST be ignored; a cell holding only whitespace is an empty cell (the field is absent). [vector: value_vectors.json#table_with_spaces] [vector: value_vectors.json#blank_cell_is_absent] [vector: read_vectors.json#keyed_map_keys_ignore_spaces]
 
 3.4. Whitespace inside unquoted text, and anything inside quotes, MUST be kept. [vector: value_vectors.json#internal_spaces_kept] [vector: value_vectors.json#quoted_spaces_kept]
 
@@ -131,6 +131,18 @@ Any JSON text is a JDogo document and decodes to the same value, however it is f
 ## 9. Not supported
 
 9.1. Binary data is not a JDogo type; applications MUST encode it as a string (the Java object binder writes `byte[]` as URL-safe Base64 without padding). [test: jdogo-formats/jdogo-compact/src/test/java/com/jdogo/format/compact/CrossLanguageBindingTest.java::bytesAreWrittenAsBase64Strings]
+
+## 10. Reading
+
+The default readers (Python `loads`, TypeScript `parse`, the Java mapper, the HTTP middleware and the Spring converter) follow these rules.
+
+10.1. A leading byte-order mark (U+FEFF) MUST be ignored. [vector: read_vectors.json#bom_before_json] [vector: read_vectors.json#bom_before_table]
+
+10.2. Empty or whitespace-only text reads as null. [vector: read_vectors.json#whitespace_only_is_null]
+
+10.3. Text written by 1.x MUST still read: when text is not a valid document and carries a 1.x marker (a `@` header with `|`-separated rows, a `{key=value}` object, or the headers `@`, `@empty[]`, `@nulls[n]`), the 1.x reader is used. [vector: read_vectors.json#v1_table_still_loads] [vector: read_vectors.json#v1_empty_list_still_loads] [vector: read_vectors.json#v1_object_literal_still_loads]
+
+10.4. Any other text that is not a valid document MUST raise the reader's normal parse error. Readers MUST NOT fall back to a looser reading that invents values, such as nulls for missing cells. [vector: read_vectors.json#cut_off_row_is_an_error] [vector: read_vectors.json#extra_cell_is_an_error] [vector: read_vectors.json#trailing_comma_is_an_error] [vector: read_vectors.json#empty_list_element_is_an_error] [vector: read_vectors.json#empty_object_value_is_an_error]
 
 ---
 
