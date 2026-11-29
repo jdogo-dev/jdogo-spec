@@ -1,0 +1,10 @@
+{
+  "note": "Instruction text every SDK must send byte for byte. Each implementation checks its own constant against this file.",
+  "cases": [
+    {
+      "name": "compute_routing_instruction",
+      "constant": "COMPUTE_ROUTING_INSTRUCTION",
+      "text": "Write a query expression to answer the question: count | count distinct(col) | sum(col) | avg(col) | min(col) | max(col).\nOperators: = != < <= > >= in [..] is null / is not null and or not\nFor lists items[], write items.sku or items.length. Use double quotes for strings.\nExamples:\n  count where status = \"SHIPPED\"\n  count distinct(city)\n  count where items.length >= 3\nIf the question asks to list records, retrieve specific fields, look up an entity, or perform operations not supported by the grammar (such as group-by, percentage/ratios, or row arithmetic like price * qty), answer: NEED_ROWS.\nAnswer with one line: the expression only, or NEED_ROWS."
+    }
+  ]
+}

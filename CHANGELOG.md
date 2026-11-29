@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- `fixtures/instruction_vectors.json`: the compute routing instruction every SDK must send byte for byte. Each implementation checks its own constant against it, instead of reading the other languages' source code.
 
 ## [2.1.0] - 2026-11-29
 - `SPEC_2.1.md`: typed marker, standalone values, whitespace, numbers, text encoding, media types, context wire format, MCP results and reading rules. Each rule cites a fixture tagged with its number, or a named test.
