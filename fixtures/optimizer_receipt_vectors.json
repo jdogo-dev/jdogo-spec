@@ -1,466 +1,909 @@
 {
-  "note": "Cross-language conformance vectors for optimization receipts. Verifies chosen format, reason, and receipt structure across Java, Python, and TypeScript.",
+  "note": "Shared cases for optimize(). Java and Python (with tiktoken) must match expected_chosen, expected_reason and tokens_o200k exactly. TypeScript estimates tokens: it must match the choice and reason unless near_line, and its counts must be within 25% of tokens_o200k. Every SDK's returned text must decode back to data. Regenerate with scripts/build_optimizer_vectors.py.",
   "cases": [
     {
-      "name": "standard_table_large",
-      "description": "Tabular data with 50 rows where JDogo achieves substantial token reduction over JSON and TOON.",
+      "name": "uniform_table_50_rows",
+      "description": "Fifty uniform rows: JDogo wins by far.",
       "data": [
         {
           "id": "USR-100",
           "name": "Person_0",
           "role": "Admin",
-          "active": true,
-          "score": 70.5
+          "active": false,
+          "score": 50
         },
         {
           "id": "USR-101",
           "name": "Person_1",
-          "role": "Member",
-          "active": false,
-          "score": 71.0
+          "role": "Editor",
+          "active": true,
+          "score": 51
         },
         {
           "id": "USR-102",
           "name": "Person_2",
-          "role": "Member",
+          "role": "Viewer",
           "active": true,
-          "score": 71.5
+          "score": 52
         },
         {
           "id": "USR-103",
           "name": "Person_3",
           "role": "Admin",
-          "active": false,
-          "score": 72.0
+          "active": true,
+          "score": 53
         },
         {
           "id": "USR-104",
           "name": "Person_4",
-          "role": "Member",
-          "active": true,
-          "score": 72.5
+          "role": "Editor",
+          "active": false,
+          "score": 54
         },
         {
           "id": "USR-105",
           "name": "Person_5",
-          "role": "Member",
-          "active": false,
-          "score": 73.0
+          "role": "Viewer",
+          "active": true,
+          "score": 55
         },
         {
           "id": "USR-106",
           "name": "Person_6",
           "role": "Admin",
           "active": true,
-          "score": 73.5
+          "score": 56
         },
         {
           "id": "USR-107",
           "name": "Person_7",
-          "role": "Member",
-          "active": false,
-          "score": 74.0
+          "role": "Editor",
+          "active": true,
+          "score": 57
         },
         {
           "id": "USR-108",
           "name": "Person_8",
-          "role": "Member",
-          "active": true,
-          "score": 74.5
+          "role": "Viewer",
+          "active": false,
+          "score": 58
         },
         {
           "id": "USR-109",
           "name": "Person_9",
           "role": "Admin",
-          "active": false,
-          "score": 75.0
+          "active": true,
+          "score": 59
         },
         {
           "id": "USR-110",
           "name": "Person_10",
-          "role": "Member",
+          "role": "Editor",
           "active": true,
-          "score": 75.5
+          "score": 60
         },
         {
           "id": "USR-111",
           "name": "Person_11",
-          "role": "Member",
-          "active": false,
-          "score": 76.0
+          "role": "Viewer",
+          "active": true,
+          "score": 61
         },
         {
           "id": "USR-112",
           "name": "Person_12",
           "role": "Admin",
-          "active": true,
-          "score": 76.5
+          "active": false,
+          "score": 62
         },
         {
           "id": "USR-113",
           "name": "Person_13",
-          "role": "Member",
-          "active": false,
-          "score": 77.0
+          "role": "Editor",
+          "active": true,
+          "score": 63
         },
         {
           "id": "USR-114",
           "name": "Person_14",
-          "role": "Member",
+          "role": "Viewer",
           "active": true,
-          "score": 77.5
+          "score": 64
         },
         {
           "id": "USR-115",
           "name": "Person_15",
           "role": "Admin",
-          "active": false,
-          "score": 78.0
+          "active": true,
+          "score": 65
         },
         {
           "id": "USR-116",
           "name": "Person_16",
-          "role": "Member",
-          "active": true,
-          "score": 78.5
+          "role": "Editor",
+          "active": false,
+          "score": 66
         },
         {
           "id": "USR-117",
           "name": "Person_17",
-          "role": "Member",
-          "active": false,
-          "score": 79.0
+          "role": "Viewer",
+          "active": true,
+          "score": 67
         },
         {
           "id": "USR-118",
           "name": "Person_18",
           "role": "Admin",
           "active": true,
-          "score": 79.5
+          "score": 68
         },
         {
           "id": "USR-119",
           "name": "Person_19",
-          "role": "Member",
-          "active": false,
-          "score": 80.0
+          "role": "Editor",
+          "active": true,
+          "score": 69
         },
         {
           "id": "USR-120",
           "name": "Person_20",
-          "role": "Member",
-          "active": true,
-          "score": 80.5
+          "role": "Viewer",
+          "active": false,
+          "score": 70
         },
         {
           "id": "USR-121",
           "name": "Person_21",
           "role": "Admin",
-          "active": false,
-          "score": 81.0
+          "active": true,
+          "score": 71
         },
         {
           "id": "USR-122",
           "name": "Person_22",
-          "role": "Member",
+          "role": "Editor",
           "active": true,
-          "score": 81.5
+          "score": 72
         },
         {
           "id": "USR-123",
           "name": "Person_23",
-          "role": "Member",
-          "active": false,
-          "score": 82.0
+          "role": "Viewer",
+          "active": true,
+          "score": 73
         },
         {
           "id": "USR-124",
           "name": "Person_24",
           "role": "Admin",
-          "active": true,
-          "score": 82.5
+          "active": false,
+          "score": 74
         },
         {
           "id": "USR-125",
           "name": "Person_25",
-          "role": "Member",
-          "active": false,
-          "score": 83.0
+          "role": "Editor",
+          "active": true,
+          "score": 75
         },
         {
           "id": "USR-126",
           "name": "Person_26",
-          "role": "Member",
+          "role": "Viewer",
           "active": true,
-          "score": 83.5
+          "score": 76
         },
         {
           "id": "USR-127",
           "name": "Person_27",
           "role": "Admin",
-          "active": false,
-          "score": 84.0
+          "active": true,
+          "score": 77
         },
         {
           "id": "USR-128",
           "name": "Person_28",
-          "role": "Member",
-          "active": true,
-          "score": 84.5
+          "role": "Editor",
+          "active": false,
+          "score": 78
         },
         {
           "id": "USR-129",
           "name": "Person_29",
-          "role": "Member",
-          "active": false,
-          "score": 85.0
+          "role": "Viewer",
+          "active": true,
+          "score": 79
         },
         {
           "id": "USR-130",
           "name": "Person_30",
           "role": "Admin",
           "active": true,
-          "score": 85.5
+          "score": 80
         },
         {
           "id": "USR-131",
           "name": "Person_31",
-          "role": "Member",
-          "active": false,
-          "score": 86.0
+          "role": "Editor",
+          "active": true,
+          "score": 81
         },
         {
           "id": "USR-132",
           "name": "Person_32",
-          "role": "Member",
-          "active": true,
-          "score": 86.5
+          "role": "Viewer",
+          "active": false,
+          "score": 82
         },
         {
           "id": "USR-133",
           "name": "Person_33",
           "role": "Admin",
-          "active": false,
-          "score": 87.0
+          "active": true,
+          "score": 83
         },
         {
           "id": "USR-134",
           "name": "Person_34",
-          "role": "Member",
+          "role": "Editor",
           "active": true,
-          "score": 87.5
+          "score": 84
         },
         {
           "id": "USR-135",
           "name": "Person_35",
-          "role": "Member",
-          "active": false,
-          "score": 88.0
+          "role": "Viewer",
+          "active": true,
+          "score": 85
         },
         {
           "id": "USR-136",
           "name": "Person_36",
           "role": "Admin",
-          "active": true,
-          "score": 88.5
+          "active": false,
+          "score": 86
         },
         {
           "id": "USR-137",
           "name": "Person_37",
-          "role": "Member",
-          "active": false,
-          "score": 89.0
+          "role": "Editor",
+          "active": true,
+          "score": 87
         },
         {
           "id": "USR-138",
           "name": "Person_38",
-          "role": "Member",
+          "role": "Viewer",
           "active": true,
-          "score": 89.5
+          "score": 88
         },
         {
           "id": "USR-139",
           "name": "Person_39",
           "role": "Admin",
-          "active": false,
-          "score": 90.0
+          "active": true,
+          "score": 89
         },
         {
           "id": "USR-140",
           "name": "Person_40",
-          "role": "Member",
-          "active": true,
-          "score": 90.5
+          "role": "Editor",
+          "active": false,
+          "score": 90
         },
         {
           "id": "USR-141",
           "name": "Person_41",
-          "role": "Member",
-          "active": false,
-          "score": 91.0
+          "role": "Viewer",
+          "active": true,
+          "score": 91
         },
         {
           "id": "USR-142",
           "name": "Person_42",
           "role": "Admin",
           "active": true,
-          "score": 91.5
+          "score": 92
         },
         {
           "id": "USR-143",
           "name": "Person_43",
-          "role": "Member",
-          "active": false,
-          "score": 92.0
+          "role": "Editor",
+          "active": true,
+          "score": 93
         },
         {
           "id": "USR-144",
           "name": "Person_44",
-          "role": "Member",
-          "active": true,
-          "score": 92.5
+          "role": "Viewer",
+          "active": false,
+          "score": 94
         },
         {
           "id": "USR-145",
           "name": "Person_45",
           "role": "Admin",
-          "active": false,
-          "score": 93.0
+          "active": true,
+          "score": 95
         },
         {
           "id": "USR-146",
           "name": "Person_46",
-          "role": "Member",
+          "role": "Editor",
           "active": true,
-          "score": 93.5
+          "score": 96
         },
         {
           "id": "USR-147",
           "name": "Person_47",
-          "role": "Member",
-          "active": false,
-          "score": 94.0
+          "role": "Viewer",
+          "active": true,
+          "score": 97
         },
         {
           "id": "USR-148",
           "name": "Person_48",
           "role": "Admin",
-          "active": true,
-          "score": 94.5
+          "active": false,
+          "score": 98
         },
         {
           "id": "USR-149",
           "name": "Person_49",
-          "role": "Member",
-          "active": false,
-          "score": 95.0
+          "role": "Editor",
+          "active": true,
+          "score": 99
         }
       ],
       "expected_chosen": "jdogo",
-      "expected_reason": "fewest tokens"
+      "expected_reason": "fewest tokens",
+      "tokens_o200k": {
+        "jdogo": 470,
+        "instruction": 30,
+        "json": 1202
+      },
+      "near_line": false
     },
     {
-      "name": "standard_table_medium",
-      "description": "10 rows of ecommerce orders where column headers amortize well.",
+      "name": "orders_10_rows",
+      "description": "Ten order rows with a shared prefix and repeated statuses.",
       "data": [
         {
           "order_id": "ORD-1000",
           "customer": "Customer_0",
-          "status": "DELIVERED",
-          "amount": 50.0
+          "status": "PENDING",
+          "amount": 20
         },
         {
           "order_id": "ORD-1001",
           "customer": "Customer_1",
-          "status": "PENDING",
-          "amount": 62.5
+          "status": "SHIPPED",
+          "amount": 27
         },
         {
           "order_id": "ORD-1002",
           "customer": "Customer_2",
-          "status": "DELIVERED",
-          "amount": 75.0
+          "status": "PENDING",
+          "amount": 34
         },
         {
           "order_id": "ORD-1003",
           "customer": "Customer_3",
-          "status": "PENDING",
-          "amount": 87.5
+          "status": "SHIPPED",
+          "amount": 41
         },
         {
           "order_id": "ORD-1004",
-          "customer": "Customer_4",
-          "status": "DELIVERED",
-          "amount": 100.0
+          "customer": "Customer_0",
+          "status": "PENDING",
+          "amount": 48
         },
         {
           "order_id": "ORD-1005",
-          "customer": "Customer_5",
-          "status": "PENDING",
-          "amount": 112.5
+          "customer": "Customer_1",
+          "status": "SHIPPED",
+          "amount": 55
         },
         {
           "order_id": "ORD-1006",
-          "customer": "Customer_6",
-          "status": "DELIVERED",
-          "amount": 125.0
+          "customer": "Customer_2",
+          "status": "PENDING",
+          "amount": 62
         },
         {
           "order_id": "ORD-1007",
-          "customer": "Customer_7",
-          "status": "PENDING",
-          "amount": 137.5
+          "customer": "Customer_3",
+          "status": "SHIPPED",
+          "amount": 69
         },
         {
           "order_id": "ORD-1008",
-          "customer": "Customer_8",
-          "status": "DELIVERED",
-          "amount": 150.0
+          "customer": "Customer_0",
+          "status": "PENDING",
+          "amount": 76
         },
         {
           "order_id": "ORD-1009",
-          "customer": "Customer_9",
-          "status": "PENDING",
-          "amount": 162.5
+          "customer": "Customer_1",
+          "status": "SHIPPED",
+          "amount": 83
         }
       ],
       "expected_chosen": "jdogo",
-      "expected_reason": "fewest tokens"
-    },
-    {
-      "name": "tiny_single_scalar",
-      "description": "Single key-value pair where tabular header overhead exceeds data savings.",
-      "data": {
-        "id": 1
+      "expected_reason": "fewest tokens",
+      "tokens_o200k": {
+        "jdogo": 102,
+        "instruction": 30,
+        "json": 237
       },
-      "expected_chosen": "json",
-      "expected_reason": "tiny payload (overhead exceeds data savings)"
+      "near_line": false
     },
     {
-      "name": "tiny_single_record",
-      "description": "Single row object where table header overhead does not justify JDogo over compact JSON.",
+      "name": "nested_values",
+      "description": "Rows with a list and an object in each.",
       "data": [
         {
+          "id": 0,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 0,
+            "y": "z"
+          }
+        },
+        {
           "id": 1,
-          "ok": true
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 1,
+            "y": "z"
+          }
+        },
+        {
+          "id": 2,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 2,
+            "y": "z"
+          }
+        },
+        {
+          "id": 3,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 3,
+            "y": "z"
+          }
+        },
+        {
+          "id": 4,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 4,
+            "y": "z"
+          }
+        },
+        {
+          "id": 5,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 5,
+            "y": "z"
+          }
+        },
+        {
+          "id": 6,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 6,
+            "y": "z"
+          }
+        },
+        {
+          "id": 7,
+          "tags": [
+            "a",
+            "b"
+          ],
+          "meta": {
+            "x": 7,
+            "y": "z"
+          }
+        }
+      ],
+      "expected_chosen": "jdogo",
+      "expected_reason": "fewest tokens",
+      "tokens_o200k": {
+        "jdogo": 44,
+        "instruction": 52,
+        "json": 178
+      },
+      "near_line": false
+    },
+    {
+      "name": "strings_that_look_typed",
+      "description": "Strings that read as numbers, booleans or null must stay strings.",
+      "data": [
+        {
+          "id": "0",
+          "flag": "true",
+          "note": "null"
+        },
+        {
+          "id": "1",
+          "flag": "true",
+          "note": "null"
+        },
+        {
+          "id": "2",
+          "flag": "true",
+          "note": "null"
+        },
+        {
+          "id": "3",
+          "flag": "true",
+          "note": "null"
+        },
+        {
+          "id": "4",
+          "flag": "true",
+          "note": "null"
+        },
+        {
+          "id": "5",
+          "flag": "true",
+          "note": "null"
+        },
+        {
+          "id": "6",
+          "flag": "true",
+          "note": "null"
+        },
+        {
+          "id": "7",
+          "flag": "true",
+          "note": "null"
+        }
+      ],
+      "expected_chosen": "jdogo",
+      "expected_reason": "fewest tokens",
+      "tokens_o200k": {
+        "jdogo": 35,
+        "instruction": 48,
+        "json": 99
+      },
+      "near_line": false
+    },
+    {
+      "name": "text_rows",
+      "description": "Rows dominated by free text: JDogo still wins after the instruction.",
+      "data": [
+        {
+          "id": 0,
+          "body": "The quick brown fox jumps over the lazy dog 0."
+        },
+        {
+          "id": 1,
+          "body": "The quick brown fox jumps over the lazy dog 1."
+        },
+        {
+          "id": 2,
+          "body": "The quick brown fox jumps over the lazy dog 2."
+        },
+        {
+          "id": 3,
+          "body": "The quick brown fox jumps over the lazy dog 3."
+        },
+        {
+          "id": 4,
+          "body": "The quick brown fox jumps over the lazy dog 4."
+        },
+        {
+          "id": 5,
+          "body": "The quick brown fox jumps over the lazy dog 5."
+        },
+        {
+          "id": 6,
+          "body": "The quick brown fox jumps over the lazy dog 6."
+        },
+        {
+          "id": 7,
+          "body": "The quick brown fox jumps over the lazy dog 7."
+        },
+        {
+          "id": 8,
+          "body": "The quick brown fox jumps over the lazy dog 8."
+        },
+        {
+          "id": 9,
+          "body": "The quick brown fox jumps over the lazy dog 9."
+        },
+        {
+          "id": 10,
+          "body": "The quick brown fox jumps over the lazy dog 10."
+        },
+        {
+          "id": 11,
+          "body": "The quick brown fox jumps over the lazy dog 11."
+        },
+        {
+          "id": 12,
+          "body": "The quick brown fox jumps over the lazy dog 12."
+        },
+        {
+          "id": 13,
+          "body": "The quick brown fox jumps over the lazy dog 13."
+        },
+        {
+          "id": 14,
+          "body": "The quick brown fox jumps over the lazy dog 14."
+        },
+        {
+          "id": 15,
+          "body": "The quick brown fox jumps over the lazy dog 15."
+        },
+        {
+          "id": 16,
+          "body": "The quick brown fox jumps over the lazy dog 16."
+        },
+        {
+          "id": 17,
+          "body": "The quick brown fox jumps over the lazy dog 17."
+        },
+        {
+          "id": 18,
+          "body": "The quick brown fox jumps over the lazy dog 18."
+        },
+        {
+          "id": 19,
+          "body": "The quick brown fox jumps over the lazy dog 19."
+        }
+      ],
+      "expected_chosen": "jdogo",
+      "expected_reason": "fewest tokens",
+      "tokens_o200k": {
+        "jdogo": 285,
+        "instruction": 27,
+        "json": 382
+      },
+      "near_line": false
+    },
+    {
+      "name": "small_gain_3_rows",
+      "description": "JDogo text is smaller, but the instruction costs more than it saves.",
+      "data": [
+        {
+          "a": 1,
+          "b": 2
+        },
+        {
+          "a": 3,
+          "b": 4
+        },
+        {
+          "a": 5,
+          "b": 6
         }
       ],
       "expected_chosen": "json",
-      "expected_reason": "tiny payload (overhead exceeds data savings)"
+      "expected_reason": "instruction costs more than it saves",
+      "tokens_o200k": {
+        "jdogo": 15,
+        "instruction": 27,
+        "json": 26
+      },
+      "near_line": false
+    },
+    {
+      "name": "one_row",
+      "description": "A single row: the instruction outweighs the saving.",
+      "data": [
+        {
+          "id": 1,
+          "name": "a"
+        }
+      ],
+      "expected_chosen": "json",
+      "expected_reason": "instruction costs more than it saves",
+      "tokens_o200k": {
+        "jdogo": 6,
+        "instruction": 27,
+        "json": 11
+      },
+      "near_line": false
+    },
+    {
+      "name": "uneven_rows",
+      "description": "Rows with different keys; no format may drop a column.",
+      "data": [
+        {
+          "a": 1
+        },
+        {
+          "b": 2,
+          "c": 3
+        },
+        {
+          "a": 4,
+          "d": [
+            1
+          ]
+        },
+        {
+          "a": 1
+        },
+        {
+          "b": 2,
+          "c": 3
+        },
+        {
+          "a": 4,
+          "d": [
+            1
+          ]
+        },
+        {
+          "a": 1
+        },
+        {
+          "b": 2,
+          "c": 3
+        },
+        {
+          "a": 4,
+          "d": [
+            1
+          ]
+        },
+        {
+          "a": 1
+        },
+        {
+          "b": 2,
+          "c": 3
+        },
+        {
+          "a": 4,
+          "d": [
+            1
+          ]
+        }
+      ],
+      "expected_chosen": "json",
+      "expected_reason": "instruction costs more than it saves",
+      "tokens_o200k": {
+        "jdogo": 58,
+        "instruction": 39,
+        "json": 86
+      },
+      "near_line": true
+    },
+    {
+      "name": "one_large_record",
+      "description": "One record with 40 fields: measured, not assumed tiny.",
+      "data": {
+        "field_0": "value number 0",
+        "field_1": "value number 1",
+        "field_2": "value number 2",
+        "field_3": "value number 3",
+        "field_4": "value number 4",
+        "field_5": "value number 5",
+        "field_6": "value number 6",
+        "field_7": "value number 7",
+        "field_8": "value number 8",
+        "field_9": "value number 9",
+        "field_10": "value number 10",
+        "field_11": "value number 11",
+        "field_12": "value number 12",
+        "field_13": "value number 13",
+        "field_14": "value number 14",
+        "field_15": "value number 15",
+        "field_16": "value number 16",
+        "field_17": "value number 17",
+        "field_18": "value number 18",
+        "field_19": "value number 19",
+        "field_20": "value number 20",
+        "field_21": "value number 21",
+        "field_22": "value number 22",
+        "field_23": "value number 23",
+        "field_24": "value number 24",
+        "field_25": "value number 25",
+        "field_26": "value number 26",
+        "field_27": "value number 27",
+        "field_28": "value number 28",
+        "field_29": "value number 29",
+        "field_30": "value number 30",
+        "field_31": "value number 31",
+        "field_32": "value number 32",
+        "field_33": "value number 33",
+        "field_34": "value number 34",
+        "field_35": "value number 35",
+        "field_36": "value number 36",
+        "field_37": "value number 37",
+        "field_38": "value number 38",
+        "field_39": "value number 39"
+      },
+      "expected_chosen": "json",
+      "expected_reason": "instruction costs more than it saves",
+      "tokens_o200k": {
+        "jdogo": 322,
+        "instruction": 48,
+        "json": 361
+      },
+      "near_line": true
     },
     {
       "name": "empty_list",
-      "description": "Empty array where JSON [] has fewer tokens than JDogo header syntax.",
+      "description": "Nothing to save.",
       "data": [],
       "expected_chosen": "json",
-      "expected_reason": "tiny payload (overhead exceeds data savings)"
+      "expected_reason": "json has fewer tokens",
+      "tokens_o200k": {
+        "jdogo": 1,
+        "instruction": 22,
+        "json": 1
+      },
+      "near_line": false
     },
     {
       "name": "empty_object",
-      "description": "Empty dictionary where JSON {} is smaller than any schema header.",
+      "description": "Nothing to save.",
       "data": {},
       "expected_chosen": "json",
-      "expected_reason": "tiny payload (overhead exceeds data savings)"
+      "expected_reason": "json has fewer tokens",
+      "tokens_o200k": {
+        "jdogo": 1,
+        "instruction": 22,
+        "json": 1
+      },
+      "near_line": false
+    },
+    {
+      "name": "scalar_string",
+      "description": "A single string.",
+      "data": "hello",
+      "expected_chosen": "json",
+      "expected_reason": "instruction costs more than it saves",
+      "tokens_o200k": {
+        "jdogo": 1,
+        "instruction": 22,
+        "json": 3
+      },
+      "near_line": false
+    },
+    {
+      "name": "null",
+      "description": "A null value.",
+      "data": null,
+      "expected_chosen": "json",
+      "expected_reason": "json has fewer tokens",
+      "tokens_o200k": {
+        "jdogo": 1,
+        "instruction": 22,
+        "json": 1
+      },
+      "near_line": false
     }
   ]
 }
