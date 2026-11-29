@@ -14,11 +14,11 @@ The format specification for **JDogo**, a compact, lossless text format for stru
 
 | Language | Repository | Package |
 |---|---|---|
-| Java (reference) | [khaledmos3ad/jdogo](https://github.com/khaledmos3ad/jdogo) | `com.jdogo:jdogo-core` |
-| Python | [khaledmos3ad/jdogo-python](https://github.com/khaledmos3ad/jdogo-python) | `jdogo` on PyPI |
-| TypeScript / JavaScript | [khaledmos3ad/jdogo-js](https://github.com/khaledmos3ad/jdogo-js) | `jdogo` on npm |
+| Java (reference) | [jdogo-dev/jdogo-java](https://github.com/jdogo-dev/jdogo-java) | `dev.jdogo:jdogo-core` on Maven Central |
+| Python | [jdogo-dev/jdogo-python](https://github.com/jdogo-dev/jdogo-python) | `jdogo` on PyPI |
+| TypeScript / JavaScript | [jdogo-dev/jdogo-js](https://github.com/jdogo-dev/jdogo-js) | `jdogo` on npm |
 
-The three implementations write identical bytes for the same value. The fixtures here check that in each repository, and the jdogo repository runs cross-language fuzzers that encode random values in each implementation and decode them in all three.
+The three implementations write identical bytes for the same value. The fixtures here check that in each repository, and the [jdogo](https://github.com/jdogo-dev/jdogo) hub runs cross-language fuzzers that encode random values in each implementation and decode them in all three.
 
 ## Checking the spec
 
