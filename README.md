@@ -1,0 +1,39 @@
+# JDogo specification
+
+The format specification for **JDogo**, a compact, lossless text format for structured data that costs about half the tokens of JSON when sent to a language model. This repository holds the rules and the shared test fixtures every implementation runs.
+
+| Document | What it covers |
+|---|---|
+| [`SPEC_2.0.md`](SPEC_2.0.md) | The document format: one header, rows of values, column forms (steps, prefixes, suffixes, constants, dictionaries, nested objects), quoting and escapes. |
+| [`SPEC_2.1.md`](SPEC_2.1.md) | The 2.1 rules: typed marker, standalone values, whitespace, numbers, text encoding, media types, the context wire format, MCP results and reading. Every rule cites the fixture or test that checks it. |
+| [`grammar/`](grammar) | EBNF grammar of the document format and a GBNF grammar for constrained generation with llama.cpp. |
+| [`fixtures/`](fixtures) | Shared test fixtures, run by every implementation. See [`fixtures/README.md`](fixtures/README.md). |
+| [`VERSIONING.md`](VERSIONING.md) | How the spec and the fixtures are versioned. |
+
+## Implementations
+
+| Language | Repository | Package |
+|---|---|---|
+| Java (reference) | [khaledmos3ad/jdogo](https://github.com/khaledmos3ad/jdogo) | `com.jdogo:jdogo-core` |
+| Python | [khaledmos3ad/jdogo-python](https://github.com/khaledmos3ad/jdogo-python) | `jdogo` on PyPI |
+| TypeScript / JavaScript | [khaledmos3ad/jdogo-js](https://github.com/khaledmos3ad/jdogo-js) | `jdogo` on npm |
+
+The three implementations write identical bytes for the same value. The fixtures here check that in each repository, and the jdogo repository runs cross-language fuzzers that encode random values in each implementation and decode them in all three.
+
+## Checking the spec
+
+```bash
+python3 scripts/check_spec_refs.py
+```
+
+It checks that every fixture file is valid JSON, that every rule cites at least one fixture or test, that each cited fixture case exists and is tagged with the rule it is cited for, and that no requirement (MUST, SHOULD, MAY) appears outside a numbered rule. In the jdogo repository, `--root .` also checks the cited tests.
+
+## Changing the format
+
+A change to the format starts here, as a pull request that changes the rule and adds or updates the fixtures that test it. The implementations then follow, each in its own pull request that pins the new spec version. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+Website and playground: **[jdogo.dev](https://jdogo.dev)**.
+
+## License
+
+[Apache-2.0](LICENSE)

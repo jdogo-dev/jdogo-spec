@@ -1,0 +1,18 @@
+# Fixtures
+
+Every implementation runs these files in its test suite. A case that one implementation fails is a bug in that implementation or in the spec, never something to skip.
+
+| File | Cases | What it checks | Produced by |
+|---|---:|---|---|
+| `conformance_encode_vectors.json` | 203 | Reference encodings of the 200 playground shapes and live datasets; every SDK must decode each one to exactly the original value, and Python must encode them byte for byte. | Java tests |
+| `conformance_wire_vectors.json` | 5 | Wire-level documents with their expected values. | Hand-written |
+| `conformance_tests.json` | 5 | Basic encode and decode cases. | Hand-written |
+| `value_vectors.json` | 22 | Standalone values (`encodeValue`) and JSON whitespace rules. | Java tests, hand-written whitespace cases |
+| `number_vectors.json` | 5 + 5 | Number edge cases: NaN and Infinity written as `null`, out-of-range numbers rejected. | Hand-written |
+| `read_vectors.json` | 12 | What the default readers return: byte-order mark, whitespace-only text, 1.x text, malformed input that must be an error. | Hand-written |
+| `context_vectors.json` | 4 | Context sync snapshots, deltas and signed envelopes, byte for byte. | Java tests |
+| `compute_vectors.json` | 176 | Compute expressions and their exact results, row references and checks. | Java tests |
+| `grounding_vectors.json` | 26 | Grounded counting prompts and their expected rewrites. | Java tests |
+| `optimizer_receipt_vectors.json` | 13 | `optimize()` choices and reasons, with o200k token counts. | `scripts/build_optimizer_vectors.py` in the jdogo repository |
+
+Cases that a spec rule cites carry a `"spec"` field listing the rule numbers they test.
