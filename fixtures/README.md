@@ -14,6 +14,6 @@ Every implementation runs these files in its test suite. A case that one impleme
 | `compute_vectors.json` | 176 | Compute expressions and their exact results, row references and checks. | Java tests |
 | `grounding_vectors.json` | 26 | Grounded counting prompts and their expected rewrites. | Java tests |
 | `instruction_vectors.json` | 1 | Instruction text every SDK sends to models, byte for byte (`COMPUTE_ROUTING_INSTRUCTION`). | Python SDK constant |
-| `optimizer_receipt_vectors.json` | 13 | `optimize()` choices and reasons, with o200k token counts. | `scripts/build_optimizer_vectors.py` in the jdogo repository |
+| `optimizer_receipt_vectors.json` | 13 | `optimize()` choices and reasons, with o200k token counts. | `scripts/build_optimizer_vectors.py` in the jdogo hub |
 
 Cases that a spec rule cites carry a `"spec"` field listing the rule numbers they test.

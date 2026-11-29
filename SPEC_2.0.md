@@ -1,6 +1,6 @@
 # JDogo 2.0 document format
 
-**Status:** specification of the format as implemented. The Java codec (`DocCodec` in [jdogo](https://github.com/khaledmos3ad/jdogo)) is the reference; the Python ([jdogo-python](https://github.com/khaledmos3ad/jdogo-python)) and TypeScript ([jdogo-js](https://github.com/khaledmos3ad/jdogo-js)) implementations follow it.<br>
+**Status:** specification of the format as implemented. The Java codec (`DocCodec` in [jdogo-java](https://github.com/jdogo-dev/jdogo-java)) is the reference; the Python ([jdogo-python](https://github.com/jdogo-dev/jdogo-python)) and TypeScript ([jdogo-js](https://github.com/jdogo-dev/jdogo-js)) implementations follow it.<br>
 **Version:** 2.0, revised 2026-11-26. The previous text of this file described syntax the codecs never used (`$[...]` dictionaries, `~"..."` prefixes, `;` inside lists). This revision replaces it.<br>
 **Media type:** `application/x-jdogo`. **File extension:** `.jdogo`. **Encoding:** UTF-8.
 
