@@ -57,6 +57,8 @@ Any JSON text is a JDogo document and decodes to the same value, however it is f
 
 5.5. A number too large for a 64-bit float (such as `1e999`) MUST be rejected with a parse error. [vector: fixtures/number_vectors.json#overflow_rejected] [vector: fixtures/number_vectors.json#negative_overflow_rejected] [vector: fixtures/number_vectors.json#overflow_in_table_rejected]
 
+5.6. Fractional numbers strictly between -1 and 1 (excluding 0) MUST be encoded by omitting the leading zero (`.5` and `-.5`). Readers MUST accept both leading-zero and omitted-zero spellings. [vector: fixtures/number_vectors.json#half] [vector: fixtures/number_vectors.json#negative_half] [vector: fixtures/number_vectors.json#fractional_in_object] [vector: fixtures/number_vectors.json#point_five] [vector: fixtures/number_vectors.json#negative_point_five]
+
 ## 6. Media types
 
 6.1. HTTP services MUST recognise `application/jdogo`, `application/jdogo+compact`, `application/jdogo+typed` and `application/x-jdogo`, with or without parameters such as `charset`. [test: sdk/python/tests/test_middleware.py::test_media_type_detection] [test: sdk/java/jdogo-integrations/jdogo-spring-boot-starter/src/test/java/com/jdogo/spring/boot/JDogoAutoConfigurationContextTest.java::mediaTypes]
