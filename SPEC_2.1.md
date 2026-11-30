@@ -61,25 +61,25 @@ Any JSON text is a JDogo document and decodes to the same value, however it is f
 
 ## 6. Media types
 
-6.1. HTTP services MUST recognise `application/jdogo`, `application/jdogo+compact`, `application/jdogo+typed` and `application/x-jdogo`, with or without parameters such as `charset`. [test: sdk/python/tests/test_middleware.py::test_media_type_detection] [test: sdk/java/jdogo-integrations/jdogo-spring-boot-starter/src/test/java/com/jdogo/spring/boot/JDogoAutoConfigurationContextTest.java::mediaTypes]
+6.1. HTTP services MUST recognise `application/jdogo`, `application/jdogo+compact`, `application/jdogo+typed` and `application/x-jdogo`, with or without parameters such as `charset`. [test: sdk/python/tests/test_middleware.py::test_media_type_detection] [test: sdk/java/jdogo-spring-boot-starter/src/test/java/com/jdogo/spring/boot/JDogoAutoConfigurationContextTest.java::mediaTypes]
 
-6.2. A service MUST keep answering JSON to clients that do not ask for a JDogo type; in Spring MVC the JDogo converter is placed after the JSON converter. [test: sdk/java/jdogo-integrations/jdogo-spring-boot-starter/src/test/java/com/jdogo/spring/boot/JDogoAutoConfigurationContextTest.java::appendsConverterAfterTheDefaults]
+6.2. A service MUST keep answering JSON to clients that do not ask for a JDogo type; in Spring MVC the JDogo converter is placed after the JSON converter. [test: sdk/java/jdogo-spring-boot-starter/src/test/java/com/jdogo/spring/boot/JDogoAutoConfigurationContextTest.java::appendsConverterAfterTheDefaults]
 
-6.3. Request and response bodies MUST be 2.x documents, so services in different languages read each other. [test: sdk/java/jdogo-integrations/jdogo-spring-boot-starter/src/test/java/com/jdogo/spring/boot/JDogoAutoConfigurationContextTest.java::speaksTheSameDocumentsAsThePythonAndTypeScriptMiddleware]
+6.3. Request and response bodies MUST be 2.x documents, so services in different languages read each other. [test: sdk/java/jdogo-spring-boot-starter/src/test/java/com/jdogo/spring/boot/JDogoAutoConfigurationContextTest.java::speaksTheSameDocumentsAsThePythonAndTypeScriptMiddleware]
 
 ## 7. Context wire format
 
-7.0. All three languages MUST write the same bytes for the same snapshot, delta and envelope; `context_vectors.json` holds the reference text. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::sharedVectors] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
+7.0. All three languages MUST write the same bytes for the same snapshot, delta and envelope; `context_vectors.json` holds the reference text. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::sharedVectors] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
 
 ### 7.1 Identifiers
 
-7.1.1. Tenant and context IDs MUST match `[A-Za-z0-9][A-Za-z0-9._@-]{0,127}`; anything else is rejected, so an ID cannot add or change header fields. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::idsAreChecked] [test: sdk/python/tests/test_context.py::test_wrong_base_and_ids]
+7.1.1. Tenant and context IDs MUST match `[A-Za-z0-9][A-Za-z0-9._@-]{0,127}`; anything else is rejected, so an ID cannot add or change header fields. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::idsAreChecked] [test: sdk/python/tests/test_context.py::test_wrong_base_and_ids]
 
 ### 7.2 Keys and paths
 
-7.2.1. A key, or a part of a path, is written bare only when it matches `[A-Za-z_$][A-Za-z0-9_$-]*`. Any other key (digits first, non-ASCII letters, `.`, `=`, spaces, `@`) MUST be written as a JSON string. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::quotedPaths] [test: sdk/python/tests/test_context.py::test_paths]
+7.2.1. A key, or a part of a path, is written bare only when it matches `[A-Za-z_$][A-Za-z0-9_$-]*`. Any other key (digits first, non-ASCII letters, `.`, `=`, spaces, `@`) MUST be written as a JSON string. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::quotedPaths] [test: sdk/python/tests/test_context.py::test_paths]
 
-7.2.2. A path is its parts joined with `.`: `nested."k.1".v` has the three parts `nested`, `k.1` and `v`. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::quotedPaths] [test: sdk/python/tests/test_context.py::test_paths]
+7.2.2. A path is its parts joined with `.`: `nested."k.1".v` has the three parts `nested`, `k.1` and `v`. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::quotedPaths] [test: sdk/python/tests/test_context.py::test_paths]
 
 ### 7.3 Snapshots
 
@@ -90,11 +90,11 @@ Any JSON text is a JDogo document and decodes to the same value, however it is f
 @end
 ```
 
-7.3.1. Each state entry is one line, `<key>=<value>`, in the state's own order; the key follows 7.2.1 and the value is a standalone value (section 2). [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::valuesKeepTheirTypes] [test: sdk/python/tests/test_context.py::test_types_survive]
+7.3.1. Each state entry is one line, `<key>=<value>`, in the state's own order; the key follows 7.2.1 and the value is a standalone value (section 2). [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::valuesKeepTheirTypes] [test: sdk/python/tests/test_context.py::test_types_survive]
 
-7.3.2. `@hash` is the lowercase hex SHA-256 of the concatenation of `<key>=<value>;` for every entry, exactly as written, with entries sorted by the UTF-8 bytes of the written key. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::sharedVectors] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
+7.3.2. `@hash` is the lowercase hex SHA-256 of the concatenation of `<key>=<value>;` for every entry, exactly as written, with entries sorted by the UTF-8 bytes of the written key. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::sharedVectors] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
 
-7.3.3. A snapshot ends with a line `@end`. Readers MUST reject a snapshot without it, and one whose entries do not match `@hash`. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::alteredOrTruncatedSnapshotsAreRejected] [test: sdk/python/tests/test_context.py::test_altered_or_cut_short]
+7.3.3. A snapshot ends with a line `@end`. Readers MUST reject a snapshot without it, and one whose entries do not match `@hash`. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::alteredOrTruncatedSnapshotsAreRejected] [test: sdk/python/tests/test_context.py::test_altered_or_cut_short]
 
 ### 7.4 Deltas
 
@@ -106,7 +106,7 @@ Any JSON text is a JDogo document and decodes to the same value, however it is f
 @end
 ```
 
-7.4.1. Values are standalone values and paths follow 7.2. A delta ends with `@end`, and readers MUST reject one without it. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::alteredOrTruncatedSnapshotsAreRejected] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
+7.4.1. Values are standalone values and paths follow 7.2. A delta ends with `@end`, and readers MUST reject one without it. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::alteredOrTruncatedSnapshotsAreRejected] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
 
 7.4.2. Applying a delta to a snapshot of another version, tenant or context MUST fail. [test: sdk/python/tests/test_context.py::test_wrong_base_and_ids]
 
@@ -120,19 +120,19 @@ Any JSON text is a JDogo document and decodes to the same value, however it is f
 <snapshot or delta>
 ```
 
-7.5.1. `@digest` is the hex digest of the payload's UTF-8 bytes. Writers use SHA-256; readers MUST accept only SHA-256 and SHA-512. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::signaturesCannotBeStrippedOrMoved] [test: sdk/python/tests/test_context.py::test_stripped_or_moved_signature_fails]
+7.5.1. `@digest` is the hex digest of the payload's UTF-8 bytes. Writers use SHA-256; readers MUST accept only SHA-256 and SHA-512. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::signaturesCannotBeStrippedOrMoved] [test: sdk/python/tests/test_context.py::test_stripped_or_moved_signature_fails]
 
-7.5.2. The signature is HMAC-SHA256 over the payload's UTF-8 bytes, Base64 with padding. The issuer is a label and is not covered by the signature: the key identifies the sender. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::sharedVectors] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
+7.5.2. The signature is HMAC-SHA256 over the payload's UTF-8 bytes, Base64 with padding. The issuer is a label and is not covered by the signature: the key identifies the sender. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::sharedVectors] [test: sdk/python/tests/test_context.py::test_byte_for_byte_with_java]
 
-7.5.3. Verifying with a key MUST fail when the envelope is unsigned, signed with another key or algorithm, or when its header names a different context, tenant or version than its payload. [test: sdk/java/jdogo-context/jdogo-context-core/src/test/java/com/jdogo/context/core/ContextWireTest.java::signaturesCannotBeStrippedOrMoved] [test: sdk/python/tests/test_context.py::test_stripped_or_moved_signature_fails]
+7.5.3. Verifying with a key MUST fail when the envelope is unsigned, signed with another key or algorithm, or when its header names a different context, tenant or version than its payload. [test: sdk/java/jdogo-context/src/test/java/com/jdogo/context/core/ContextWireTest.java::signaturesCannotBeStrippedOrMoved] [test: sdk/python/tests/test_context.py::test_stripped_or_moved_signature_fails]
 
 ## 8. MCP results
 
-8.1. For a client on MCP `2025-06-18` or newer, a tool with JSON output MUST declare an `outputSchema` of `type: "object"` and return `structuredContent` as an object; a non-object result goes under `value`. JDogo text is for the model-facing `content` only. Older clients get text content without `structuredContent`. [test: sdk/java/jdogo-integrations/jdogo-mcp/src/test/java/com/jdogo/mcp/server/JDogoMcpServerTest.java::testStructuredContentInToolCalls] [test: sdk/java/jdogo-integrations/jdogo-mcp/src/test/java/com/jdogo/mcp/server/JDogoMcpServerTest.java::testToolsListOutputSchemaNegotiation]
+8.1. For a client on MCP `2025-06-18` or newer, a tool with JSON output MUST declare an `outputSchema` of `type: "object"` and return `structuredContent` as an object; a non-object result goes under `value`. JDogo text is for the model-facing `content` only. Older clients get text content without `structuredContent`. [test: sdk/java/jdogo-mcp/src/test/java/com/jdogo/mcp/server/JDogoMcpServerTest.java::testStructuredContentInToolCalls] [test: sdk/java/jdogo-mcp/src/test/java/com/jdogo/mcp/server/JDogoMcpServerTest.java::testToolsListOutputSchemaNegotiation]
 
 ## 9. Not supported
 
-9.1. Binary data is not a JDogo type; applications MUST encode it as a string (the Java object binder writes `byte[]` as URL-safe Base64 without padding). [test: sdk/java/jdogo-formats/jdogo-compact/src/test/java/com/jdogo/format/compact/CrossLanguageBindingTest.java::bytesAreWrittenAsBase64Strings]
+9.1. Binary data is not a JDogo type; applications MUST encode it as a string (the Java object binder writes `byte[]` as URL-safe Base64 without padding). [test: sdk/java/jdogo-core/src/test/java/com/jdogo/format/compact/CrossLanguageBindingTest.java::bytesAreWrittenAsBase64Strings]
 
 ## 10. Reading
 
