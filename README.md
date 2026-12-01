@@ -1,3 +1,5 @@
+<a href="https://jdogo.dev"><img src="https://jdogo.dev/assets/readme/hero.svg" alt="The same five records cost 121 tokens as JSON, 83 as TOON and 67 as JDogo" width="100%"></a>
+
 # JDogo specification
 
 **Half the tokens. Every value back.** · Current version: **2.1** · Website: **[jdogo.dev](https://jdogo.dev)**
