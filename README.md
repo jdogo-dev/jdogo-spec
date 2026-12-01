@@ -1,5 +1,7 @@
 # JDogo specification
 
+**Half the tokens. Every value back.** · Current version: **2.1** · Website: **[jdogo.dev](https://jdogo.dev)**
+
 The format specification for **JDogo**, a compact, lossless text format for structured data that costs about half the tokens of JSON when sent to a language model. This repository holds the rules and the shared test fixtures every implementation runs.
 
 | Document | What it covers |
@@ -14,9 +16,9 @@ The format specification for **JDogo**, a compact, lossless text format for stru
 
 | Language | Repository | Package |
 |---|---|---|
-| Java (reference) | [jdogo-dev/jdogo-java](https://github.com/jdogo-dev/jdogo-java) | `dev.jdogo:jdogo-core` on Maven Central |
-| Python | [jdogo-dev/jdogo-python](https://github.com/jdogo-dev/jdogo-python) | `jdogo` on PyPI |
-| TypeScript / JavaScript | [jdogo-dev/jdogo-js](https://github.com/jdogo-dev/jdogo-js) | `jdogo` on npm |
+| Java (reference) | [jdogo-dev/jdogo-java](https://github.com/jdogo-dev/jdogo-java) | `dev.jdogo:jdogo-core` (Maven Central, coming soon) |
+| Python | [jdogo-dev/jdogo-python](https://github.com/jdogo-dev/jdogo-python) | [`jdogo` on PyPI](https://pypi.org/project/jdogo/) |
+| TypeScript / JavaScript | [jdogo-dev/jdogo-js](https://github.com/jdogo-dev/jdogo-js) | [`jdogo` on npm](https://www.npmjs.com/package/jdogo) |
 
 The three implementations write identical bytes for the same value. The fixtures here check that in each repository, and the [jdogo](https://github.com/jdogo-dev/jdogo) hub runs cross-language fuzzers that encode random values in each implementation and decode them in all three.
 
@@ -29,6 +31,8 @@ python3 scripts/check_spec_refs.py
 It checks that every fixture file is valid JSON, that every rule cites at least one fixture or test, that each cited fixture case exists and is tagged with the rule it is cited for, and that no requirement (MUST, SHOULD, MAY) appears outside a numbered rule. In the jdogo repository, `--root .` also checks the cited tests.
 
 ## Changing the format
+
+Want to implement JDogo in another language? Start with `SPEC_2.0.md` and `SPEC_2.1.md`, then make your implementation pass every case in `fixtures/`: that is what the three official implementations do.
 
 A change to the format starts here, as a pull request that changes the rule and adds or updates the fixtures that test it. The implementations then follow, each in its own pull request that pins the new spec version. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
