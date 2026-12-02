@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.1.1] - 2026-12-02
+Clarifications and fixtures only; text valid under 2.1.0 is valid under 2.1.1. JDogo 2.2.0 (Python, TypeScript, Java) passes these fixtures.
+- **Rule 5.6:** the compact encoder writes fractional numbers between -1 and 1 without the leading zero (`.5`, `-.5`); the readable encoder keeps it (`0.5`). Readers accept both. Vectors in `number_vectors.json`.
 - `fixtures/instruction_vectors.json`: the compute routing instruction every SDK must send byte for byte. Each implementation checks its own constant against it, instead of reading the other languages' source code.
 
 ## [2.1.0] - 2026-11-29
