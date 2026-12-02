@@ -1,6 +1,6 @@
 # JDogo 2.2 addendum: time columns
 
-**Status:** draft, normative addendum to [SPEC_2.0.md](SPEC_2.0.md) and [SPEC_2.1.md](SPEC_2.1.md). **Version:** 2.2.0.
+**Status:** normative addendum to [SPEC_2.0.md](SPEC_2.0.md) and [SPEC_2.1.md](SPEC_2.1.md). **Version:** 2.2.0.
 **Reference implementations:** Java (`jdogo-core`), Python (`sdk/python/jdogo`), TypeScript (`sdk/typescript/src`).
 
 2.2 adds one header form: a column of UTC timestamps written as differences in seconds or milliseconds. It is a minor version: every 2.1 document is a valid 2.2 document and reads as the same value. The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119, and rules cite their evidence as in 2.1.

@@ -18,4 +18,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Every rule cites a fixture or test; every fixture is valid JSON
-        run: python scripts/check_spec_refs.py
+        run: |
+          python scripts/check_spec_refs.py
+          python scripts/check_spec_refs.py --spec SPEC_2.2.md
