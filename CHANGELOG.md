@@ -1,7 +1,11 @@
 # Changelog
 
 ## [Unreleased]
-- **Draft 2.2.0, time columns:** `SPEC_2.2.md` adds the header forms `+t` and `+t3`, canonical UTC timestamps stored as differences in seconds or milliseconds (8 rules). Writers use them only when asked. `fixtures/time_vectors.json` (26 cases) and the grammar's `Form` rule updated.
+
+## [2.2.0] - 2026-12-03
+New syntax; every 2.1 document is a valid 2.2 document and reads as the same value. JDogo 2.3.0 (Python, TypeScript, Java) passes these fixtures.
+- **Time columns:** `SPEC_2.2.md` adds the header forms `+t` and `+t3`, canonical UTC timestamps stored as differences in seconds or milliseconds (8 rules). Writers use them only when asked, and 2.1 readers reject them with their normal parse error. `fixtures/time_vectors.json` (26 cases) and the grammar's `Form` rule updated.
+- CI checks the citations of `SPEC_2.2.md` too. The README lists Java's Maven Central package.
 
 ## [2.1.1] - 2026-12-02
 Clarifications and fixtures only; text valid under 2.1.0 is valid under 2.1.1. JDogo 2.2.0 (Python, TypeScript, Java) passes these fixtures.
