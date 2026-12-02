@@ -23,6 +23,7 @@ Form          ::= "{" Fields "}"                             (* nested object, c
                 | "@" Raw ( ";" Raw )*                       (* dictionary *)
                 | Affix+ "+"?                                (* prefix / suffix, optional difference *)
                 | "+"                                        (* whole-number differences *)
+                | "+t" "3"?                                  (* 2.2: UTC timestamps as differences in seconds, or milliseconds with 3 *)
 Affix         ::= "^" Raw | "$" Raw
 
 (* ---- rows ---- *)

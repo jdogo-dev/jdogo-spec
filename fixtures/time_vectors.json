@@ -1,0 +1,399 @@
+{
+  "note": "Spec 2.2 time columns ('+t', '+t3'). Encode cases run with the writer option that turns time columns on (Python time_deltas=True, TypeScript { timeDeltas: true }, Java new DocCodec.EncodeOptions(true)); without it the writers' output is unchanged. Decode cases need no option. Every case in \"invalid\" must fail with the reader's normal parse error (its message contains \"error\" when that is given).",
+  "encode": [
+    {
+      "name": "seconds_column",
+      "spec": [
+        "1.1",
+        "1.3",
+        "1.5"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "k": 1,
+          "ts": "2026-11-01T08:05:51Z"
+        },
+        {
+          "k": 2,
+          "ts": "2026-11-01T08:09:50Z"
+        },
+        {
+          "k": 3,
+          "ts": "2026-10-31T23:59:59Z"
+        }
+      ],
+      "expected": "@k,ts+t\n1,1793520351\n2,239\n3,-29391"
+    },
+    {
+      "name": "milliseconds_column",
+      "spec": [
+        "1.1",
+        "1.3"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "1970-01-01T00:00:00.000Z"
+        },
+        {
+          "t": "1970-01-01T00:00:01.500Z"
+        },
+        {
+          "t": "1969-12-31T23:59:59.999Z"
+        }
+      ],
+      "expected": "@t+t3\n0\n1500\n-1501"
+    },
+    {
+      "name": "range_ends",
+      "spec": [
+        "1.2",
+        "1.3"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "0001-01-01T00:00:00Z"
+        },
+        {
+          "t": "9999-12-31T23:59:59Z"
+        }
+      ],
+      "expected": "@t+t\n-62135596800\n315537897599"
+    },
+    {
+      "name": "leap_day",
+      "spec": [
+        "1.2"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "2024-02-29T12:00:00Z"
+        },
+        {
+          "t": "2000-02-29T12:00:00Z"
+        },
+        {
+          "t": "2100-03-01T00:00:00Z"
+        }
+      ],
+      "expected": "@t+t\n1709208000\n-757382400\n3155716800"
+    },
+    {
+      "name": "keyed_map_column",
+      "spec": [
+        "1.1"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": {
+        "u1": {
+          "seen": "2026-01-01T00:00:00Z",
+          "n": 1
+        },
+        "u2": {
+          "seen": "2026-01-01T00:01:00Z",
+          "n": 2
+        }
+      },
+      "expected": "@{}seen+t,n\nu1,1767225600,1\nu2,60,2"
+    },
+    {
+      "name": "list_of_objects_column",
+      "spec": [
+        "1.1",
+        "1.3"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "id": 1,
+          "events": [
+            {
+              "at": "2026-01-01T10:00:00Z",
+              "n": 0
+            },
+            {
+              "at": "2026-01-01T10:00:05Z",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "events": [
+            {
+              "at": "2026-01-02T10:00:00Z",
+              "n": 0
+            }
+          ]
+        }
+      ],
+      "expected": "@id,events[]{at+t,n}\n1,[1767261600,0;5,1]\n2,[86395,0]"
+    },
+    {
+      "name": "not_a_real_date_stays_text",
+      "spec": [
+        "1.4"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "2026-01-01T00:00:00Z"
+        },
+        {
+          "t": "2026-02-29T00:00:00Z"
+        },
+        {
+          "t": "2026-01-02T00:00:00Z"
+        }
+      ],
+      "expected": "@t^2026-$:00:00Z\n01-01T00\n02-29T00\n01-02T00"
+    },
+    {
+      "name": "leap_second_stays_text",
+      "spec": [
+        "1.4"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "2016-12-31T23:59:59Z"
+        },
+        {
+          "t": "2016-12-31T23:59:60Z"
+        },
+        {
+          "t": "2017-01-01T00:00:00Z"
+        }
+      ],
+      "expected": "@t\n2016-12-31T23:59:59Z\n2016-12-31T23:59:60Z\n2017-01-01T00:00:00Z"
+    },
+    {
+      "name": "offset_stays_text",
+      "spec": [
+        "1.4"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "2026-01-01T00:00:00Z"
+        },
+        {
+          "t": "2026-01-01T00:00:00+00:00"
+        },
+        {
+          "t": "2026-01-02T00:00:00Z"
+        }
+      ],
+      "expected": "@t^2026-01-\n01T00:00:00Z\n01T00:00:00+00:00\n02T00:00:00Z"
+    },
+    {
+      "name": "mixed_precision_stays_text",
+      "spec": [
+        "1.4"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "2026-01-01T00:00:00Z"
+        },
+        {
+          "t": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "t": "2026-01-02T00:00:00Z"
+        }
+      ],
+      "expected": "@t^2026-01-\n01T00:00:00Z\n01T00:00:00.000Z\n02T00:00:00Z"
+    },
+    {
+      "name": "null_in_column_stays_text",
+      "spec": [
+        "1.4"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "t": "2026-01-01T00:00:00Z"
+        },
+        {
+          "t": null
+        },
+        {
+          "t": "2026-01-02T00:00:00Z"
+        }
+      ],
+      "expected": "@t\n2026-01-01T00:00:00Z\n~\n2026-01-02T00:00:00Z"
+    },
+    {
+      "name": "same_time_everywhere_is_a_constant",
+      "spec": [
+        "1.4"
+      ],
+      "options": {
+        "time_deltas": true
+      },
+      "value": [
+        {
+          "k": 1,
+          "t": "2026-01-01T00:00:00Z"
+        },
+        {
+          "k": 2,
+          "t": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "expected": "@k,t=2026-01-01T00:00:00Z\n1\n2"
+    }
+  ],
+  "decode": [
+    {
+      "name": "absent_cell",
+      "spec": [
+        "1.5"
+      ],
+      "text": "@k,ts+t\n1,100\n2,\n3,1",
+      "expected": [
+        {
+          "k": 1,
+          "ts": "1970-01-01T00:01:40Z"
+        },
+        {
+          "k": 2
+        },
+        {
+          "k": 3,
+          "ts": "1970-01-01T00:01:41Z"
+        }
+      ]
+    },
+    {
+      "name": "spaces_around_cells",
+      "spec": [
+        "1.5"
+      ],
+      "text": "@ts+t\n 100 \n -1",
+      "expected": [
+        {
+          "ts": "1970-01-01T00:01:40Z"
+        },
+        {
+          "ts": "1970-01-01T00:01:39Z"
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "after_year_9999",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t\n253402300800",
+      "error": "out of range"
+    },
+    {
+      "name": "before_year_0001",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t\n-62135596801",
+      "error": "out of range"
+    },
+    {
+      "name": "millis_after_year_9999",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t3\n253402300800000",
+      "error": "out of range"
+    },
+    {
+      "name": "null_cell",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t\n~"
+    },
+    {
+      "name": "ditto_cell",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t\n1\n^"
+    },
+    {
+      "name": "fraction_cell",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t\n1.5"
+    },
+    {
+      "name": "text_cell",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t\nabc"
+    },
+    {
+      "name": "beyond_64_bits",
+      "spec": [
+        "1.6"
+      ],
+      "text": "@ts+t\n9223372036854775808"
+    },
+    {
+      "name": "after_a_prefix",
+      "spec": [
+        "1.7"
+      ],
+      "text": "@ts^x+t\n1"
+    },
+    {
+      "name": "with_another_modifier",
+      "spec": [
+        "1.7"
+      ],
+      "text": "@ts+t+\n1"
+    },
+    {
+      "name": "unknown_unit",
+      "spec": [
+        "1.7"
+      ],
+      "text": "@ts+t4\n1"
+    },
+    {
+      "name": "unknown_letter",
+      "spec": [
+        "1.7"
+      ],
+      "text": "@ts+tx\n1"
+    }
+  ]
+}
