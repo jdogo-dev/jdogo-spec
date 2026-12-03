@@ -2049,4 +2049,90 @@
     "ids" : [ "TX_1", "TX_2" ],
     "consistent" : true
   }
+}, {
+  "name" : "table_25_rows_numbered",
+  "question" : "How many rows have val > 100? Respond with only the count.",
+  "data" : [ {
+    "id" : 1,
+    "val" : 10
+  }, {
+    "id" : 2,
+    "val" : 20
+  }, {
+    "id" : 3,
+    "val" : 30
+  }, {
+    "id" : 4,
+    "val" : 40
+  }, {
+    "id" : 5,
+    "val" : 50
+  }, {
+    "id" : 6,
+    "val" : 60
+  }, {
+    "id" : 7,
+    "val" : 70
+  }, {
+    "id" : 8,
+    "val" : 80
+  }, {
+    "id" : 9,
+    "val" : 90
+  }, {
+    "id" : 10,
+    "val" : 100
+  }, {
+    "id" : 11,
+    "val" : 110
+  }, {
+    "id" : 12,
+    "val" : 120
+  }, {
+    "id" : 13,
+    "val" : 130
+  }, {
+    "id" : 14,
+    "val" : 140
+  }, {
+    "id" : 15,
+    "val" : 150
+  }, {
+    "id" : 16,
+    "val" : 160
+  }, {
+    "id" : 17,
+    "val" : 170
+  }, {
+    "id" : 18,
+    "val" : 180
+  }, {
+    "id" : 19,
+    "val" : 190
+  }, {
+    "id" : 20,
+    "val" : 200
+  }, {
+    "id" : 21,
+    "val" : 210
+  }, {
+    "id" : 22,
+    "val" : 220
+  }, {
+    "id" : 23,
+    "val" : 230
+  }, {
+    "id" : 24,
+    "val" : 240
+  }, {
+    "id" : 25,
+    "val" : 250
+  } ],
+  "options" : {
+    "grounded" : false,
+    "id_column" : null,
+    "ground_max_rows" : 200,
+    "number_rows" : true
+  },
+  "prompt" : "Data is a CSV table of 25 rows: the first line (after '@') names the columns, then one row per line. Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows.\n\nData (25 rows):\n@id,val\n1. 1,10\n2. 2,20\n3. 3,30\n4. 4,40\n5. 5,50\n6. 6,60\n7. 7,70\n8. 8,80\n9. 9,90\n10. 10,100\n11. 11,110\n12. 12,120\n13. 13,130\n14. 14,140\n15. 15,150\n16. 16,160\n17. 17,170\n18. 18,180\n19. 19,190\n20. 20,200\n21. 21,210\n22. 22,220\n23. 23,230\n24. 24,240\n25. 25,250\n\nQuestion: How many rows have val > 100? Respond with only the count."
 } ]
