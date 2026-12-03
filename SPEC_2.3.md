@@ -1,6 +1,6 @@
 # JDogo 2.3 addendum: identical bytes, prompt layout and compute
 
-**Status:** draft. A normative addendum to [SPEC_2.0.md](SPEC_2.0.md), [SPEC_2.1.md](SPEC_2.1.md) and [SPEC_2.2.md](SPEC_2.2.md). **Version:** 2.3.0.
+**Status:** normative addendum to [SPEC_2.0.md](SPEC_2.0.md), [SPEC_2.1.md](SPEC_2.1.md) and [SPEC_2.2.md](SPEC_2.2.md). **Version:** 2.3.0.
 
 **Reference implementations:** Java (`jdogo-core`, `jdogo-ai`), Python (`sdk/python/jdogo`), TypeScript (`sdk/typescript/src`).
 
@@ -42,7 +42,7 @@
 
 3.3. The instruction for a column with a hoisted prefix or suffix MUST describe the column rather than ask for an action: "In column C (header 'H'), every value starts with 'P'; the rows leave that part out." Told to "add" text, some models describe doing so instead of answering. [test: sdk/python/tests/test_legible.py::test_vectors_are_byte_identical_to_java]
 
-3.4. An SDK MAY offer row numbering as an option, off by default (`number_rows` in Python, `numberRows` in TypeScript and Java). When it is on, in a counted prompt for a row table of 20 or more rows, each data row MUST be prefixed with its number and a dot (`1. `, `2. `, ...), the header line is not numbered, and the instruction MUST end with: "Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows." The numbers are layout only. Benchmark run 2 found that numbering helps small models count (Qwen3.8 Flash +5.6 points, p 0.01) and leaves larger models unchanged, for 5–10% more input tokens; without the last clause of the note, a model quoted "Row 16: ..." before answering. [test: sdk/python/tests/test_cli_and_ai.py::test_grounding_conformance_vectors] [test: sdk/java/jdogo-ai/src/test/java/com/jdogo/ai/GroundingVectorsTest.java::promptsMatchByteForByte]
+3.4. In a counted prompt for a row table of 20 or more rows, each data row MUST be prefixed with its number and a dot (`1. `, `2. `, ...) by default; the header line is not numbered, and the instruction MUST end with: "Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows." The numbers are layout only. An SDK MAY offer an option to turn numbering off (`number_rows` in Python, `numberRows` in TypeScript and Java). Benchmark run 2 found that numbering helps small models count (Qwen3.8 Flash +5.6 points, p 0.01; without it, 11 points behind JSON on new data because answers were cut off while counting) and leaves larger models unchanged, for 5–10% more input tokens; without the last clause of the note, a model quoted "Row 16: ..." before answering. [test: sdk/python/tests/test_cli_and_ai.py::test_grounding_conformance_vectors] [test: sdk/java/jdogo-ai/src/test/java/com/jdogo/ai/GroundingVectorsTest.java::promptsMatchByteForByte]
 
 ## 4. Compute
 
