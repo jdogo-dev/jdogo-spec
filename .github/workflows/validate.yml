@@ -22,3 +22,4 @@ jobs:
           python scripts/check_spec_refs.py
           python scripts/check_spec_refs.py --spec SPEC_2.2.md
           python scripts/check_spec_refs.py --spec SPEC_2.3.md
+          python scripts/check_spec_refs.py --spec SPEC_2.4.md
