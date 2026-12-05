@@ -1,5 +1,21 @@
 {
-  "note": "Shared cases for optimize(). Java and Python (with tiktoken) must match expected_chosen, expected_reason and tokens_o200k exactly. TypeScript estimates tokens: it must match the choice and reason unless near_line, and its counts must be within 25% of tokens_o200k. Every SDK's returned text must decode back to data. Regenerate with scripts/build_optimizer_vectors.py.",
+  "note": "Shared cases for optimize(). Java and Python (with tiktoken) must match expected_chosen, expected_reason, expected_rejected and tokens_o200k exactly. TypeScript estimates tokens: it must match the choice and reason unless near_line, and its counts must be within 25% of tokens_o200k. Every SDK's returned text must decode back to data. Every receipt has exactly receipt_fields, in any order; with a token budget it also has budget_fields (budget_cases: the case's data measured against token_budget; the choice does not change). Regenerate with scripts/build_optimizer_vectors.py.",
+  "receipt_fields": [
+    "chosen",
+    "reason",
+    "tokenizer",
+    "candidates",
+    "instructionTokens",
+    "savedTokens",
+    "savedPercent",
+    "fallback",
+    "encodeMs",
+    "rejected"
+  ],
+  "budget_fields": [
+    "budgetTokens",
+    "overBudget"
+  ],
   "cases": [
     {
       "name": "uniform_table_50_rows",
@@ -358,6 +374,7 @@
       ],
       "expected_chosen": "jdogo",
       "expected_reason": "fewest tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 470,
         "instruction": 30,
@@ -432,6 +449,7 @@
       ],
       "expected_chosen": "jdogo",
       "expected_reason": "fewest tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 102,
         "instruction": 30,
@@ -534,6 +552,7 @@
       ],
       "expected_chosen": "jdogo",
       "expected_reason": "fewest tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 44,
         "instruction": 52,
@@ -588,6 +607,7 @@
       ],
       "expected_chosen": "jdogo",
       "expected_reason": "fewest tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 35,
         "instruction": 48,
@@ -682,6 +702,7 @@
       ],
       "expected_chosen": "jdogo",
       "expected_reason": "fewest tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 285,
         "instruction": 27,
@@ -708,6 +729,7 @@
       ],
       "expected_chosen": "json",
       "expected_reason": "instruction costs more than it saves",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 15,
         "instruction": 27,
@@ -726,6 +748,7 @@
       ],
       "expected_chosen": "json",
       "expected_reason": "instruction costs more than it saves",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 6,
         "instruction": 27,
@@ -792,6 +815,7 @@
       ],
       "expected_chosen": "json",
       "expected_reason": "instruction costs more than it saves",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 58,
         "instruction": 39,
@@ -846,6 +870,7 @@
       },
       "expected_chosen": "json",
       "expected_reason": "instruction costs more than it saves",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 322,
         "instruction": 48,
@@ -859,6 +884,7 @@
       "data": [],
       "expected_chosen": "json",
       "expected_reason": "json has fewer tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 1,
         "instruction": 22,
@@ -872,6 +898,7 @@
       "data": {},
       "expected_chosen": "json",
       "expected_reason": "json has fewer tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 1,
         "instruction": 22,
@@ -885,6 +912,7 @@
       "data": "hello",
       "expected_chosen": "json",
       "expected_reason": "instruction costs more than it saves",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 1,
         "instruction": 22,
@@ -898,12 +926,31 @@
       "data": null,
       "expected_chosen": "json",
       "expected_reason": "json has fewer tokens",
+      "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 1,
         "instruction": 22,
         "json": 1
       },
       "near_line": false
+    }
+  ],
+  "budget_cases": [
+    {
+      "name": "orders_10_rows_budget_50",
+      "case": "orders_10_rows",
+      "token_budget": 50,
+      "expected_chosen": "jdogo",
+      "expected_budgetTokens": 50,
+      "expected_overBudget": true
+    },
+    {
+      "name": "orders_10_rows_budget_10000",
+      "case": "orders_10_rows",
+      "token_budget": 10000,
+      "expected_chosen": "jdogo",
+      "expected_budgetTokens": 10000,
+      "expected_overBudget": false
     }
   ]
 }
