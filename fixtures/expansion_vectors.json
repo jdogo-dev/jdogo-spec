@@ -1,0 +1,579 @@
+{
+ "note": "Spec 2.3.2 section 8: values a reader copies from text written once (column constants, dictionary entries, prefixes and suffixes, '^' cells) count against the expansion limit. 'options.maxExpansion' sets the limit; without it the default of 50,000,000 applies. 'repeat' adds 'count' more lines, each a line end followed by 'line'. 'error': 'expansion' means the reader must fail with its limit error. Every text is ASCII, so UTF-8 bytes, UTF-16 units and code points count the same.",
+ "cases": [
+  {
+   "name": "constant_at_limit",
+   "spec": [
+    "8.1",
+    "8.2"
+   ],
+   "text": "@b,a=xyz\n1\n2",
+   "options": {
+    "maxExpansion": 6
+   },
+   "expected": [
+    {
+     "b": 1,
+     "a": "xyz"
+    },
+    {
+     "b": 2,
+     "a": "xyz"
+    }
+   ]
+  },
+  {
+   "name": "constant_over_limit",
+   "spec": [
+    "8.1",
+    "8.2"
+   ],
+   "text": "@b,a=xyz\n1\n2",
+   "options": {
+    "maxExpansion": 5
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "constant_quoted_counts_its_quotes",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@b,a=\"x,y\"\n1",
+   "options": {
+    "maxExpansion": 5
+   },
+   "expected": [
+    {
+     "b": 1,
+     "a": "x,y"
+    }
+   ]
+  },
+  {
+   "name": "constant_quoted_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@b,a=\"x,y\"\n1",
+   "options": {
+    "maxExpansion": 4
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "constant_object",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@b,a={k:1}\n1\n2",
+   "options": {
+    "maxExpansion": 10
+   },
+   "expected": [
+    {
+     "b": 1,
+     "a": {
+      "k": 1
+     }
+    },
+    {
+     "b": 2,
+     "a": {
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "constant_object_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@b,a={k:1}\n1\n2",
+   "options": {
+    "maxExpansion": 9
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "constant_in_list_items",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@items[]{s,t=zz}\n[a;b]",
+   "options": {
+    "maxExpansion": 4
+   },
+   "expected": [
+    {
+     "items": [
+      {
+       "s": "a",
+       "t": "zz"
+      },
+      {
+       "s": "b",
+       "t": "zz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "constant_in_list_items_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@items[]{s,t=zz}\n[a;b]",
+   "options": {
+    "maxExpansion": 3
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "constant_single_object",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@=b,a=xy\n1",
+   "options": {
+    "maxExpansion": 2
+   },
+   "expected": {
+    "b": 1,
+    "a": "xy"
+   }
+  },
+  {
+   "name": "constant_single_object_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@=b,a=xy\n1",
+   "options": {
+    "maxExpansion": 1
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "constant_keyed_map",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@{}b,a=xy\nk1,1\nk2,2",
+   "options": {
+    "maxExpansion": 4
+   },
+   "expected": {
+    "k1": {
+     "b": 1,
+     "a": "xy"
+    },
+    "k2": {
+     "b": 2,
+     "a": "xy"
+    }
+   }
+  },
+  {
+   "name": "constant_keyed_map_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@{}b,a=xy\nk1,1\nk2,2",
+   "options": {
+    "maxExpansion": 3
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "dictionary",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@c@red;green\n0\n1\n1",
+   "options": {
+    "maxExpansion": 13
+   },
+   "expected": [
+    {
+     "c": "red"
+    },
+    {
+     "c": "green"
+    },
+    {
+     "c": "green"
+    }
+   ]
+  },
+  {
+   "name": "dictionary_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@c@red;green\n0\n1\n1",
+   "options": {
+    "maxExpansion": 12
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "dictionary_quoted_entry",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@c@\"a,b\";x\n0\n1",
+   "options": {
+    "maxExpansion": 6
+   },
+   "expected": [
+    {
+     "c": "a,b"
+    },
+    {
+     "c": "x"
+    }
+   ]
+  },
+  {
+   "name": "dictionary_quoted_entry_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@c@\"a,b\";x\n0\n1",
+   "options": {
+    "maxExpansion": 5
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "prefix_and_suffix",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@s^AB-$-z\nq\nr\n~",
+   "options": {
+    "maxExpansion": 10
+   },
+   "expected": [
+    {
+     "s": "AB-q-z"
+    },
+    {
+     "s": "AB-r-z"
+    },
+    {
+     "s": null
+    }
+   ]
+  },
+  {
+   "name": "prefix_and_suffix_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@s^AB-$-z\nq\nr\n~",
+   "options": {
+    "maxExpansion": 9
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "prefix_difference",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@id^ORD-+\n100\n1",
+   "options": {
+    "maxExpansion": 8
+   },
+   "expected": [
+    {
+     "id": "ORD-100"
+    },
+    {
+     "id": "ORD-101"
+    }
+   ]
+  },
+  {
+   "name": "prefix_difference_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@id^ORD-+\n100\n1",
+   "options": {
+    "maxExpansion": 7
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "ditto",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\nhello,1\n^,2\n^,3",
+   "options": {
+    "maxExpansion": 10
+   },
+   "expected": [
+    {
+     "a": "hello",
+     "b": 1
+    },
+    {
+     "a": "hello",
+     "b": 2
+    },
+    {
+     "a": "hello",
+     "b": 3
+    }
+   ]
+  },
+  {
+   "name": "ditto_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\nhello,1\n^,2\n^,3",
+   "options": {
+    "maxExpansion": 9
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "ditto_quoted",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\n\"x,y\",1\n^,2",
+   "options": {
+    "maxExpansion": 5
+   },
+   "expected": [
+    {
+     "a": "x,y",
+     "b": 1
+    },
+    {
+     "a": "x,y",
+     "b": 2
+    }
+   ]
+  },
+  {
+   "name": "ditto_quoted_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\n\"x,y\",1\n^,2",
+   "options": {
+    "maxExpansion": 4
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "ditto_list",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\n[1,2,3],1\n^,2",
+   "options": {
+    "maxExpansion": 7
+   },
+   "expected": [
+    {
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "b": 1
+    },
+    {
+     "a": [
+      1,
+      2,
+      3
+     ],
+     "b": 2
+    }
+   ]
+  },
+  {
+   "name": "ditto_list_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\n[1,2,3],1\n^,2",
+   "options": {
+    "maxExpansion": 6
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "ditto_after_absent_cell",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\nhi,1\n,2\n^,3",
+   "options": {
+    "maxExpansion": 2
+   },
+   "expected": [
+    {
+     "a": "hi",
+     "b": 1
+    },
+    {
+     "b": 2
+    },
+    {
+     "a": "hi",
+     "b": 3
+    }
+   ]
+  },
+  {
+   "name": "ditto_after_absent_cell_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b\nhi,1\n,2\n^,3",
+   "options": {
+    "maxExpansion": 1
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "ditto_in_list_items",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@items[]{s,n}\n[abc,1;^,2]",
+   "options": {
+    "maxExpansion": 3
+   },
+   "expected": [
+    {
+     "items": [
+      {
+       "s": "abc",
+       "n": 1
+      },
+      {
+       "s": "abc",
+       "n": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ditto_in_list_items_over",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@items[]{s,n}\n[abc,1;^,2]",
+   "options": {
+    "maxExpansion": 2
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "own_cells_cost_nothing",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@a,b,c+,t+t\nx,\"q\",5,1700000000\ny,[1],1,60",
+   "options": {
+    "maxExpansion": 0
+   },
+   "expected": [
+    {
+     "a": "x",
+     "b": "q",
+     "c": 5,
+     "t": "2023-11-14T22:13:20Z"
+    },
+    {
+     "a": "y",
+     "b": [
+      1
+     ],
+     "c": 6,
+     "t": "2023-11-14T22:14:20Z"
+    }
+   ]
+  },
+  {
+   "name": "null_affix_cell_costs_nothing",
+   "spec": [
+    "8.1"
+   ],
+   "text": "@s^AB-\n~\n~",
+   "options": {
+    "maxExpansion": 0
+   },
+   "expected": [
+    {
+     "s": null
+    },
+    {
+     "s": null
+    }
+   ]
+  },
+  {
+   "name": "constant_bomb_default_limit",
+   "spec": [
+    "8.2"
+   ],
+   "text": "@b,a=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "repeat": {
+    "line": "1",
+    "count": 50001
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "ditto_bomb_default_limit",
+   "spec": [
+    "8.2"
+   ],
+   "text": "@a,b\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,1",
+   "repeat": {
+    "line": "^,1",
+    "count": 50001
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "dictionary_bomb_default_limit",
+   "spec": [
+    "8.2"
+   ],
+   "text": "@c@xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "repeat": {
+    "line": "0",
+    "count": 50001
+   },
+   "error": "expansion"
+  },
+  {
+   "name": "prefix_bomb_default_limit",
+   "spec": [
+    "8.2"
+   ],
+   "text": "@s^xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "repeat": {
+    "line": "q",
+    "count": 50001
+   },
+   "error": "expansion"
+  }
+ ]
+}
