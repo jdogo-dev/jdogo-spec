@@ -11,6 +11,7 @@ Every implementation runs these files in its test suite. A case that one impleme
 | `number_vectors.json` | 5 + 5 | Number edge cases: NaN and Infinity written as `null`, out-of-range numbers rejected. | Hand-written |
 | `read_vectors.json` | 12 | What the default readers return: byte-order mark, whitespace-only text, 1.x text, malformed input that must be an error. | Hand-written |
 | `read_edge_cases.json` | 63 | The default readers on edge cases: JDogo 1.x text, escapes and surrogate pairs, every document kind, wrapped and unwrapped lists, dictionaries, affixes, differences, ditto marks, `\r\n` line endings, and malformed input that must be an error. | Python and TypeScript readers, checked in Java, Go, Dart and Swift |
+| `round_trip_vectors.json` | 13 + 3 | Values that must survive a write and a read (spec 2.3 section 7): record lines with lists, objects and fractions, readable affix middles starting with `~` or `^`, top-level strings starting with a byte-order mark or `!JDOGO/`. | Java codec |
 | `context_vectors.json` | 4 | Context sync snapshots, deltas and signed envelopes, byte for byte. | Java tests |
 | `compute_vectors.json` | 176 | Compute expressions and their exact results, row references and checks. | Java tests |
 | `grounding_vectors.json` | 26 | Grounded counting prompts and their expected rewrites. | Java tests |

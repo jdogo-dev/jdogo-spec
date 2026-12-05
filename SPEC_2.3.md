@@ -1,6 +1,6 @@
 # JDogo 2.3 addendum: identical bytes, prompt layout and compute
 
-**Status:** normative addendum to [SPEC_2.0.md](SPEC_2.0.md), [SPEC_2.1.md](SPEC_2.1.md) and [SPEC_2.2.md](SPEC_2.2.md). **Version:** 2.3.0.
+**Status:** normative addendum to [SPEC_2.0.md](SPEC_2.0.md), [SPEC_2.1.md](SPEC_2.1.md) and [SPEC_2.2.md](SPEC_2.2.md). **Version:** 2.3.1 (section 7 added in 2.3.1).
 
 **Reference implementations:** Java (`jdogo-core`, `jdogo-ai`), Python (`sdk/python/jdogo`), TypeScript (`sdk/typescript/src`).
 
@@ -67,3 +67,15 @@
 ## 6. Table-writing instructions (informative)
 
 An SDK that asks a model to write a JDogo table is advised to give the exact header line and the value rules: one row per line in column order, `true`/`false`, `~` for missing or null, plain digits, double quotes around values with a comma or a double quote, and no code fences or prose. With these, 6 models wrote 120 of 120 tables that parsed exactly. Only the Python SDK ships an output parser (`JDogoOutputParser`); TypeScript and Java do not, so there is nothing to keep identical yet.
+
+## 7. Round trips (2.3.1)
+
+A writer's output should read back as the value it was given. These rules close four cases where every 2.3.0 SDK failed that. Each changes bytes only for values that did not read back before. The shared vectors in `round_trip_vectors.json` hold the exact bytes; every SDK writes them and reads them back to the same value.
+
+7.1. In `@:` record lines, a list or object value ends at its closing bracket. A reader MUST NOT skip the space after it, which separates the next `name=value` field: `@:` then `a=[1] b=2` reads as `{"a": [1], "b": 2}`. [vector: fixtures/round_trip_vectors.json#record_line_list_then_field] [vector: fixtures/round_trip_vectors.json#record_line_object_then_field] [vector: fixtures/round_trip_vectors.json#record_line_list_then_field_reads] [vector: fixtures/round_trip_vectors.json#record_line_object_then_field_reads]
+
+7.2. In a readable table, a prefix or suffix column whose remaining middle starts with `~` or `^` MUST write that middle quoted, as the compact writer does: bare, a reader takes it for null or "same as above". [vector: fixtures/round_trip_vectors.json#readable_affix_middle_tilde] [vector: fixtures/round_trip_vectors.json#readable_affix_middle_caret]
+
+7.3. A string written at the top level (a whole document, or a standalone value) MUST be quoted when it starts with U+FEFF, which every reader drops as a byte-order mark, or with `!JDOGO/`, which the default readers take for typed JDogo. The rule applies only at the top level; inside a list or object such a string stays bare. [vector: fixtures/round_trip_vectors.json#top_string_byte_order_mark] [vector: fixtures/round_trip_vectors.json#top_string_byte_order_mark_value] [vector: fixtures/round_trip_vectors.json#top_string_byte_order_mark_readable] [vector: fixtures/round_trip_vectors.json#nested_byte_order_mark_stays_bare] [vector: fixtures/round_trip_vectors.json#top_string_typed_marker] [vector: fixtures/round_trip_vectors.json#top_string_typed_marker_doc]
+
+7.4. `@:` record lines are readable text: a fraction between -1 and 1 MUST keep its leading zero (`0.5`, `-0.25`), as rule 5.6 of 2.1 requires of the readable encoder, so every record-line reader takes it as a number. Before 2.3.1 such a value was written `.5` and read back as the string ".5". A string such as ".5" is still written bare and still reads as a string. [vector: fixtures/round_trip_vectors.json#record_line_fraction_fields] [vector: fixtures/round_trip_vectors.json#record_line_fraction_leading_columns] [vector: fixtures/round_trip_vectors.json#record_line_string_point_five_stays_text] [vector: fixtures/round_trip_vectors.json#record_line_fraction_reads_as_number]

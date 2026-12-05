@@ -537,7 +537,25 @@
   {
    "name": "hybrid",
    "text": "@:id,t\n1,a n=2 s=\"x y\" l=[1,2] o={a:1}\n2,b",
-   "error": true
+   "expected": [
+    {
+     "id": 1,
+     "t": "a",
+     "n": 2,
+     "s": "x y",
+     "l": [
+      1,
+      2
+     ],
+     "o": {
+      "a": 1
+     }
+    },
+    {
+     "id": 2,
+     "t": "b"
+    }
+   ]
   },
   {
    "name": "hybrid_no_dense",
