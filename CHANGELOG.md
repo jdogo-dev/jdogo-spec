@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [2.3.2] - 2026-12-06
 
 - **Spec 2.3.2 (expansion limit):** new section 8 of `SPEC_2.3.md`. Readers count the text they copy for column constants, dictionary entries, prefixes, suffixes and `^` cells, and fail with their limit error past 50,000,000 (configurable; per row in streaming readers). Before this, a 0.3 MB document could expand to 10 GB of values. No writer output or decoded value changes. New `fixtures/expansion_vectors.json` (36 cases, `scripts/build_expansion_vectors.py`); the limit is listed in `SPEC_2.0.md` section 6.1.
 
