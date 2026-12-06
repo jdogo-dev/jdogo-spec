@@ -2,7 +2,7 @@
 
 # JDogo specification
 
-**Half the tokens. Every value back.** · Current version: **2.2** · Website: **[jdogo.dev](https://jdogo.dev)**
+**Half the tokens. Every value back.** · Current version: **2.3.2** · Website: **[jdogo.dev](https://jdogo.dev)**
 
 The format specification for **JDogo**, a compact, lossless text format for structured data that costs about half the tokens of JSON when sent to a language model. This repository holds the rules and the shared test fixtures every implementation runs.
 
