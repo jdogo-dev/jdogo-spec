@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **Spec 2.4.1 (MCP proxy, more servers):** two rules in `SPEC_2.4.md`. Rule 3.7 reads a block that is the `str()` of Python values (single quotes, `True`, `False`, `None`) as the same JSON value; rule 3.8 keeps up to three lines of text before JSON that runs to the end of the block. Both then follow rules 3.2 and 3.3 unchanged, so a rewrite is still exact, and `_meta.jdogo` adds `source`. Ten new sessions in `fixtures/mcp_proxy_vectors.json` (47); the 37 existing ones are unchanged. On five official MCP servers, the proxy now saves 33.2% of all tool output instead of 15.7% (SQLite 0% to 53.5%, fetch 0% to 28.9%), every rewrite exact.
+
 ## [2.3.2] - 2026-12-06
 
 - **Spec 2.3.2 (expansion limit):** new section 8 of `SPEC_2.3.md`. Readers count the text they copy for column constants, dictionary entries, prefixes, suffixes and `^` cells, and fail with their limit error past 50,000,000 (configurable; per row in streaming readers). Before this, a 0.3 MB document could expand to 10 GB of values. No writer output or decoded value changes. New `fixtures/expansion_vectors.json` (36 cases, `scripts/build_expansion_vectors.py`); the limit is listed in `SPEC_2.0.md` section 6.1.
