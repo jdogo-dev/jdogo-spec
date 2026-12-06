@@ -140,6 +140,7 @@ Defaults are the same in every SDK. All of them are configurable.
 | nesting depth | 64 | the normal parse error |
 | items in one collection, rows in one table | 100,000 | the normal parse error |
 | payload size (Java mapper) | 50 MB | `JDogoDeserializationException` |
+| text copied by constants, dictionaries, prefixes, suffixes and `^` (spec 2.3.2, section 8) | 50,000,000 | the limit error |
 
 A caller may raise the depth limit. If the language's own stack runs out first, decoders still report the normal parse error.
 

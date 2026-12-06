@@ -8,6 +8,7 @@ Every implementation runs these files in its test suite. A case that one impleme
 | `conformance_wire_vectors.json` | 5 | Wire-level documents with their expected values. | Hand-written |
 | `conformance_tests.json` | 5 | Basic encode and decode cases. | Hand-written |
 | `value_vectors.json` | 22 | Standalone values (`encodeValue`) and JSON whitespace rules. | Java tests, hand-written whitespace cases |
+| `expansion_vectors.json` | 36 | The expansion limit (spec 2.3.2 section 8): what each copy costs, the limit at its edge, and four documents that copy more than the default allows. | `scripts/build_expansion_vectors.py` |
 | `number_vectors.json` | 5 + 5 | Number edge cases: NaN and Infinity written as `null`, out-of-range numbers rejected. | Hand-written |
 | `read_vectors.json` | 12 | What the default readers return: byte-order mark, whitespace-only text, 1.x text, malformed input that must be an error. | Hand-written |
 | `read_edge_cases.json` | 63 | The default readers on edge cases: JDogo 1.x text, escapes and surrogate pairs, every document kind, wrapped and unwrapped lists, dictionaries, affixes, differences, ditto marks, `\r\n` line endings, and malformed input that must be an error. | Python and TypeScript readers, checked in Java, Go, Dart and Swift |
