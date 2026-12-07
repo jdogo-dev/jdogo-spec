@@ -47,7 +47,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are in Legal? Respond with only the count."
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are in Legal? Respond with only the count."
 }, {
   "name" : "grounded_how_many_users",
   "question" : "How many users are in Legal? Respond with only the count.",
@@ -97,7 +97,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are in Legal? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are in Legal? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "grounded_how_many_orders",
   "question" : "How many orders were paid?",
@@ -137,7 +137,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@order_id,status\nORD-5001,PENDING\nORD-5002,PAID\nORD-5003,PENDING\nORD-5004,PAID\nORD-5005,PENDING\nORD-5006,PAID\nORD-5007,PENDING\nORD-5008,PAID\nORD-5009,PENDING\nORD-5010,PAID\n\nQuestion: How many orders were paid? First list the order_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@order_id,status\nORD-5001,PENDING\nORD-5002,PAID\nORD-5003,PENDING\nORD-5004,PAID\nORD-5005,PENDING\nORD-5006,PAID\nORD-5007,PENDING\nORD-5008,PAID\nORD-5009,PENDING\nORD-5010,PAID\n\nQuestion: How many orders were paid? First list the order_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "grounded_how_many_users_valid",
   "question" : "How many users are valid?",
@@ -187,7 +187,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are valid? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: How many users are valid? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "not_grounded_phone_number",
   "question" : "What is the phone number of user 1?",
@@ -237,7 +237,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: What is the phone number of user 1?"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: What is the phone number of user 1?"
 }, {
   "name" : "not_grounded_order_number_last_row",
   "question" : "What is the order number of the last row?",
@@ -277,7 +277,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@order_id,status\nORD-5001,PENDING\nORD-5002,PAID\nORD-5003,PENDING\nORD-5004,PAID\nORD-5005,PENDING\nORD-5006,PAID\nORD-5007,PENDING\nORD-5008,PAID\nORD-5009,PENDING\nORD-5010,PAID\n\nQuestion: What is the order number of the last row?"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@order_id,status\nORD-5001,PENDING\nORD-5002,PAID\nORD-5003,PENDING\nORD-5004,PAID\nORD-5005,PENDING\nORD-5006,PAID\nORD-5007,PENDING\nORD-5008,PAID\nORD-5009,PENDING\nORD-5010,PAID\n\nQuestion: What is the order number of the last row?"
 }, {
   "name" : "not_grounded_which_users",
   "question" : "Which users are in Legal?",
@@ -327,7 +327,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: Which users are in Legal?"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: Which users are in Legal?"
 }, {
   "name" : "not_grounded_list_ids",
   "question" : "List the ids of users in Legal.",
@@ -377,7 +377,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: List the ids of users in Legal."
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@user_id,name,dept\nU1,User1,Engineering\nU2,User2,Legal\nU3,User3,Engineering\nU4,User4,Legal\nU5,User5,Engineering\nU6,User6,Legal\nU7,User7,Engineering\nU8,User8,Legal\nU9,User9,Engineering\nU10,User10,Legal\n\nQuestion: List the ids of users in Legal."
 }, {
   "name" : "grounded_count_failed_transactions",
   "question" : "Count the FAILED transactions.",
@@ -417,7 +417,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@tx_id,status\nTX_1,SUCCESS\nTX_2,FAILED\nTX_3,SUCCESS\nTX_4,FAILED\nTX_5,SUCCESS\nTX_6,FAILED\nTX_7,SUCCESS\nTX_8,FAILED\nTX_9,SUCCESS\nTX_10,FAILED\n\nQuestion: Count the FAILED transactions. First list the tx_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@tx_id,status\nTX_1,SUCCESS\nTX_2,FAILED\nTX_3,SUCCESS\nTX_4,FAILED\nTX_5,SUCCESS\nTX_6,FAILED\nTX_7,SUCCESS\nTX_8,FAILED\nTX_9,SUCCESS\nTX_10,FAILED\n\nQuestion: Count the FAILED transactions. First list the tx_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "grounded_number_of_items",
   "question" : "Number of items in Hardware?",
@@ -457,7 +457,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@item_id,category\nITEM-1,Software\nITEM-2,Hardware\nITEM-3,Software\nITEM-4,Hardware\nITEM-5,Software\nITEM-6,Hardware\nITEM-7,Software\nITEM-8,Hardware\nITEM-9,Software\nITEM-10,Hardware\n\nQuestion: Number of items in Hardware? First list the item_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@item_id,category\nITEM-1,Software\nITEM-2,Hardware\nITEM-3,Software\nITEM-4,Hardware\nITEM-5,Software\nITEM-6,Hardware\nITEM-7,Software\nITEM-8,Hardware\nITEM-9,Software\nITEM-10,Hardware\n\nQuestion: Number of items in Hardware? First list the item_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "table_200_rows_grounded",
   "question" : "How many rows have val > 5?",
@@ -1067,7 +1067,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 200 rows: the first line (after '@') names the columns, then one row per line. Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows.\n\nData (200 rows):\n@id,val\n1. 1,10\n2. 2,20\n3. 3,30\n4. 4,40\n5. 5,50\n6. 6,60\n7. 7,70\n8. 8,80\n9. 9,90\n10. 10,100\n11. 11,110\n12. 12,120\n13. 13,130\n14. 14,140\n15. 15,150\n16. 16,160\n17. 17,170\n18. 18,180\n19. 19,190\n20. 20,200\n21. 21,210\n22. 22,220\n23. 23,230\n24. 24,240\n25. 25,250\n26. 26,260\n27. 27,270\n28. 28,280\n29. 29,290\n30. 30,300\n31. 31,310\n32. 32,320\n33. 33,330\n34. 34,340\n35. 35,350\n36. 36,360\n37. 37,370\n38. 38,380\n39. 39,390\n40. 40,400\n41. 41,410\n42. 42,420\n43. 43,430\n44. 44,440\n45. 45,450\n46. 46,460\n47. 47,470\n48. 48,480\n49. 49,490\n50. 50,500\n51. 51,510\n52. 52,520\n53. 53,530\n54. 54,540\n55. 55,550\n56. 56,560\n57. 57,570\n58. 58,580\n59. 59,590\n60. 60,600\n61. 61,610\n62. 62,620\n63. 63,630\n64. 64,640\n65. 65,650\n66. 66,660\n67. 67,670\n68. 68,680\n69. 69,690\n70. 70,700\n71. 71,710\n72. 72,720\n73. 73,730\n74. 74,740\n75. 75,750\n76. 76,760\n77. 77,770\n78. 78,780\n79. 79,790\n80. 80,800\n81. 81,810\n82. 82,820\n83. 83,830\n84. 84,840\n85. 85,850\n86. 86,860\n87. 87,870\n88. 88,880\n89. 89,890\n90. 90,900\n91. 91,910\n92. 92,920\n93. 93,930\n94. 94,940\n95. 95,950\n96. 96,960\n97. 97,970\n98. 98,980\n99. 99,990\n100. 100,1000\n101. 101,1010\n102. 102,1020\n103. 103,1030\n104. 104,1040\n105. 105,1050\n106. 106,1060\n107. 107,1070\n108. 108,1080\n109. 109,1090\n110. 110,1100\n111. 111,1110\n112. 112,1120\n113. 113,1130\n114. 114,1140\n115. 115,1150\n116. 116,1160\n117. 117,1170\n118. 118,1180\n119. 119,1190\n120. 120,1200\n121. 121,1210\n122. 122,1220\n123. 123,1230\n124. 124,1240\n125. 125,1250\n126. 126,1260\n127. 127,1270\n128. 128,1280\n129. 129,1290\n130. 130,1300\n131. 131,1310\n132. 132,1320\n133. 133,1330\n134. 134,1340\n135. 135,1350\n136. 136,1360\n137. 137,1370\n138. 138,1380\n139. 139,1390\n140. 140,1400\n141. 141,1410\n142. 142,1420\n143. 143,1430\n144. 144,1440\n145. 145,1450\n146. 146,1460\n147. 147,1470\n148. 148,1480\n149. 149,1490\n150. 150,1500\n151. 151,1510\n152. 152,1520\n153. 153,1530\n154. 154,1540\n155. 155,1550\n156. 156,1560\n157. 157,1570\n158. 158,1580\n159. 159,1590\n160. 160,1600\n161. 161,1610\n162. 162,1620\n163. 163,1630\n164. 164,1640\n165. 165,1650\n166. 166,1660\n167. 167,1670\n168. 168,1680\n169. 169,1690\n170. 170,1700\n171. 171,1710\n172. 172,1720\n173. 173,1730\n174. 174,1740\n175. 175,1750\n176. 176,1760\n177. 177,1770\n178. 178,1780\n179. 179,1790\n180. 180,1800\n181. 181,1810\n182. 182,1820\n183. 183,1830\n184. 184,1840\n185. 185,1850\n186. 186,1860\n187. 187,1870\n188. 188,1880\n189. 189,1890\n190. 190,1900\n191. 191,1910\n192. 192,1920\n193. 193,1930\n194. 194,1940\n195. 195,1950\n196. 196,1960\n197. 197,1970\n198. 198,1980\n199. 199,1990\n200. 200,2000\n\nQuestion: How many rows have val > 5? First list the id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 200 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line. Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows.\n\nData (200 rows):\n@id,val\n1. 1,10\n2. 2,20\n3. 3,30\n4. 4,40\n5. 5,50\n6. 6,60\n7. 7,70\n8. 8,80\n9. 9,90\n10. 10,100\n11. 11,110\n12. 12,120\n13. 13,130\n14. 14,140\n15. 15,150\n16. 16,160\n17. 17,170\n18. 18,180\n19. 19,190\n20. 20,200\n21. 21,210\n22. 22,220\n23. 23,230\n24. 24,240\n25. 25,250\n26. 26,260\n27. 27,270\n28. 28,280\n29. 29,290\n30. 30,300\n31. 31,310\n32. 32,320\n33. 33,330\n34. 34,340\n35. 35,350\n36. 36,360\n37. 37,370\n38. 38,380\n39. 39,390\n40. 40,400\n41. 41,410\n42. 42,420\n43. 43,430\n44. 44,440\n45. 45,450\n46. 46,460\n47. 47,470\n48. 48,480\n49. 49,490\n50. 50,500\n51. 51,510\n52. 52,520\n53. 53,530\n54. 54,540\n55. 55,550\n56. 56,560\n57. 57,570\n58. 58,580\n59. 59,590\n60. 60,600\n61. 61,610\n62. 62,620\n63. 63,630\n64. 64,640\n65. 65,650\n66. 66,660\n67. 67,670\n68. 68,680\n69. 69,690\n70. 70,700\n71. 71,710\n72. 72,720\n73. 73,730\n74. 74,740\n75. 75,750\n76. 76,760\n77. 77,770\n78. 78,780\n79. 79,790\n80. 80,800\n81. 81,810\n82. 82,820\n83. 83,830\n84. 84,840\n85. 85,850\n86. 86,860\n87. 87,870\n88. 88,880\n89. 89,890\n90. 90,900\n91. 91,910\n92. 92,920\n93. 93,930\n94. 94,940\n95. 95,950\n96. 96,960\n97. 97,970\n98. 98,980\n99. 99,990\n100. 100,1000\n101. 101,1010\n102. 102,1020\n103. 103,1030\n104. 104,1040\n105. 105,1050\n106. 106,1060\n107. 107,1070\n108. 108,1080\n109. 109,1090\n110. 110,1100\n111. 111,1110\n112. 112,1120\n113. 113,1130\n114. 114,1140\n115. 115,1150\n116. 116,1160\n117. 117,1170\n118. 118,1180\n119. 119,1190\n120. 120,1200\n121. 121,1210\n122. 122,1220\n123. 123,1230\n124. 124,1240\n125. 125,1250\n126. 126,1260\n127. 127,1270\n128. 128,1280\n129. 129,1290\n130. 130,1300\n131. 131,1310\n132. 132,1320\n133. 133,1330\n134. 134,1340\n135. 135,1350\n136. 136,1360\n137. 137,1370\n138. 138,1380\n139. 139,1390\n140. 140,1400\n141. 141,1410\n142. 142,1420\n143. 143,1430\n144. 144,1440\n145. 145,1450\n146. 146,1460\n147. 147,1470\n148. 148,1480\n149. 149,1490\n150. 150,1500\n151. 151,1510\n152. 152,1520\n153. 153,1530\n154. 154,1540\n155. 155,1550\n156. 156,1560\n157. 157,1570\n158. 158,1580\n159. 159,1590\n160. 160,1600\n161. 161,1610\n162. 162,1620\n163. 163,1630\n164. 164,1640\n165. 165,1650\n166. 166,1660\n167. 167,1670\n168. 168,1680\n169. 169,1690\n170. 170,1700\n171. 171,1710\n172. 172,1720\n173. 173,1730\n174. 174,1740\n175. 175,1750\n176. 176,1760\n177. 177,1770\n178. 178,1780\n179. 179,1790\n180. 180,1800\n181. 181,1810\n182. 182,1820\n183. 183,1830\n184. 184,1840\n185. 185,1850\n186. 186,1860\n187. 187,1870\n188. 188,1880\n189. 189,1890\n190. 190,1900\n191. 191,1910\n192. 192,1920\n193. 193,1930\n194. 194,1940\n195. 195,1950\n196. 196,1960\n197. 197,1970\n198. 198,1980\n199. 199,1990\n200. 200,2000\n\nQuestion: How many rows have val > 5? First list the id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "table_201_rows_not_grounded",
   "question" : "How many rows have val > 5?",
@@ -1680,7 +1680,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 201 rows: the first line (after '@') names the columns, then one row per line. Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows.\n\nData (201 rows):\n@id,val\n1. 1,10\n2. 2,20\n3. 3,30\n4. 4,40\n5. 5,50\n6. 6,60\n7. 7,70\n8. 8,80\n9. 9,90\n10. 10,100\n11. 11,110\n12. 12,120\n13. 13,130\n14. 14,140\n15. 15,150\n16. 16,160\n17. 17,170\n18. 18,180\n19. 19,190\n20. 20,200\n21. 21,210\n22. 22,220\n23. 23,230\n24. 24,240\n25. 25,250\n26. 26,260\n27. 27,270\n28. 28,280\n29. 29,290\n30. 30,300\n31. 31,310\n32. 32,320\n33. 33,330\n34. 34,340\n35. 35,350\n36. 36,360\n37. 37,370\n38. 38,380\n39. 39,390\n40. 40,400\n41. 41,410\n42. 42,420\n43. 43,430\n44. 44,440\n45. 45,450\n46. 46,460\n47. 47,470\n48. 48,480\n49. 49,490\n50. 50,500\n51. 51,510\n52. 52,520\n53. 53,530\n54. 54,540\n55. 55,550\n56. 56,560\n57. 57,570\n58. 58,580\n59. 59,590\n60. 60,600\n61. 61,610\n62. 62,620\n63. 63,630\n64. 64,640\n65. 65,650\n66. 66,660\n67. 67,670\n68. 68,680\n69. 69,690\n70. 70,700\n71. 71,710\n72. 72,720\n73. 73,730\n74. 74,740\n75. 75,750\n76. 76,760\n77. 77,770\n78. 78,780\n79. 79,790\n80. 80,800\n81. 81,810\n82. 82,820\n83. 83,830\n84. 84,840\n85. 85,850\n86. 86,860\n87. 87,870\n88. 88,880\n89. 89,890\n90. 90,900\n91. 91,910\n92. 92,920\n93. 93,930\n94. 94,940\n95. 95,950\n96. 96,960\n97. 97,970\n98. 98,980\n99. 99,990\n100. 100,1000\n101. 101,1010\n102. 102,1020\n103. 103,1030\n104. 104,1040\n105. 105,1050\n106. 106,1060\n107. 107,1070\n108. 108,1080\n109. 109,1090\n110. 110,1100\n111. 111,1110\n112. 112,1120\n113. 113,1130\n114. 114,1140\n115. 115,1150\n116. 116,1160\n117. 117,1170\n118. 118,1180\n119. 119,1190\n120. 120,1200\n121. 121,1210\n122. 122,1220\n123. 123,1230\n124. 124,1240\n125. 125,1250\n126. 126,1260\n127. 127,1270\n128. 128,1280\n129. 129,1290\n130. 130,1300\n131. 131,1310\n132. 132,1320\n133. 133,1330\n134. 134,1340\n135. 135,1350\n136. 136,1360\n137. 137,1370\n138. 138,1380\n139. 139,1390\n140. 140,1400\n141. 141,1410\n142. 142,1420\n143. 143,1430\n144. 144,1440\n145. 145,1450\n146. 146,1460\n147. 147,1470\n148. 148,1480\n149. 149,1490\n150. 150,1500\n151. 151,1510\n152. 152,1520\n153. 153,1530\n154. 154,1540\n155. 155,1550\n156. 156,1560\n157. 157,1570\n158. 158,1580\n159. 159,1590\n160. 160,1600\n161. 161,1610\n162. 162,1620\n163. 163,1630\n164. 164,1640\n165. 165,1650\n166. 166,1660\n167. 167,1670\n168. 168,1680\n169. 169,1690\n170. 170,1700\n171. 171,1710\n172. 172,1720\n173. 173,1730\n174. 174,1740\n175. 175,1750\n176. 176,1760\n177. 177,1770\n178. 178,1780\n179. 179,1790\n180. 180,1800\n181. 181,1810\n182. 182,1820\n183. 183,1830\n184. 184,1840\n185. 185,1850\n186. 186,1860\n187. 187,1870\n188. 188,1880\n189. 189,1890\n190. 190,1900\n191. 191,1910\n192. 192,1920\n193. 193,1930\n194. 194,1940\n195. 195,1950\n196. 196,1960\n197. 197,1970\n198. 198,1980\n199. 199,1990\n200. 200,2000\n201. 201,2010\n\nQuestion: How many rows have val > 5?"
+  "prompt" : "Data is a CSV table of all 201 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line. Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows.\n\nData (201 rows):\n@id,val\n1. 1,10\n2. 2,20\n3. 3,30\n4. 4,40\n5. 5,50\n6. 6,60\n7. 7,70\n8. 8,80\n9. 9,90\n10. 10,100\n11. 11,110\n12. 12,120\n13. 13,130\n14. 14,140\n15. 15,150\n16. 16,160\n17. 17,170\n18. 18,180\n19. 19,190\n20. 20,200\n21. 21,210\n22. 22,220\n23. 23,230\n24. 24,240\n25. 25,250\n26. 26,260\n27. 27,270\n28. 28,280\n29. 29,290\n30. 30,300\n31. 31,310\n32. 32,320\n33. 33,330\n34. 34,340\n35. 35,350\n36. 36,360\n37. 37,370\n38. 38,380\n39. 39,390\n40. 40,400\n41. 41,410\n42. 42,420\n43. 43,430\n44. 44,440\n45. 45,450\n46. 46,460\n47. 47,470\n48. 48,480\n49. 49,490\n50. 50,500\n51. 51,510\n52. 52,520\n53. 53,530\n54. 54,540\n55. 55,550\n56. 56,560\n57. 57,570\n58. 58,580\n59. 59,590\n60. 60,600\n61. 61,610\n62. 62,620\n63. 63,630\n64. 64,640\n65. 65,650\n66. 66,660\n67. 67,670\n68. 68,680\n69. 69,690\n70. 70,700\n71. 71,710\n72. 72,720\n73. 73,730\n74. 74,740\n75. 75,750\n76. 76,760\n77. 77,770\n78. 78,780\n79. 79,790\n80. 80,800\n81. 81,810\n82. 82,820\n83. 83,830\n84. 84,840\n85. 85,850\n86. 86,860\n87. 87,870\n88. 88,880\n89. 89,890\n90. 90,900\n91. 91,910\n92. 92,920\n93. 93,930\n94. 94,940\n95. 95,950\n96. 96,960\n97. 97,970\n98. 98,980\n99. 99,990\n100. 100,1000\n101. 101,1010\n102. 102,1020\n103. 103,1030\n104. 104,1040\n105. 105,1050\n106. 106,1060\n107. 107,1070\n108. 108,1080\n109. 109,1090\n110. 110,1100\n111. 111,1110\n112. 112,1120\n113. 113,1130\n114. 114,1140\n115. 115,1150\n116. 116,1160\n117. 117,1170\n118. 118,1180\n119. 119,1190\n120. 120,1200\n121. 121,1210\n122. 122,1220\n123. 123,1230\n124. 124,1240\n125. 125,1250\n126. 126,1260\n127. 127,1270\n128. 128,1280\n129. 129,1290\n130. 130,1300\n131. 131,1310\n132. 132,1320\n133. 133,1330\n134. 134,1340\n135. 135,1350\n136. 136,1360\n137. 137,1370\n138. 138,1380\n139. 139,1390\n140. 140,1400\n141. 141,1410\n142. 142,1420\n143. 143,1430\n144. 144,1440\n145. 145,1450\n146. 146,1460\n147. 147,1470\n148. 148,1480\n149. 149,1490\n150. 150,1500\n151. 151,1510\n152. 152,1520\n153. 153,1530\n154. 154,1540\n155. 155,1550\n156. 156,1560\n157. 157,1570\n158. 158,1580\n159. 159,1590\n160. 160,1600\n161. 161,1610\n162. 162,1620\n163. 163,1630\n164. 164,1640\n165. 165,1650\n166. 166,1660\n167. 167,1670\n168. 168,1680\n169. 169,1690\n170. 170,1700\n171. 171,1710\n172. 172,1720\n173. 173,1730\n174. 174,1740\n175. 175,1750\n176. 176,1760\n177. 177,1770\n178. 178,1780\n179. 179,1790\n180. 180,1800\n181. 181,1810\n182. 182,1820\n183. 183,1830\n184. 184,1840\n185. 185,1850\n186. 186,1860\n187. 187,1870\n188. 188,1880\n189. 189,1890\n190. 190,1900\n191. 191,1910\n192. 192,1920\n193. 193,1930\n194. 194,1940\n195. 195,1950\n196. 196,1960\n197. 197,1970\n198. 198,1980\n199. 199,1990\n200. 200,2000\n201. 201,2010\n\nQuestion: How many rows have val > 5?"
 }, {
   "name" : "no_id_column_not_grounded",
   "question" : "How many items are red?",
@@ -1730,7 +1730,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line. 'col=V' means every row has value V; that column is not repeated in the rows.\n\nData (10 rows):\n@color,size=M,weight\nblue,11\nred,12\nblue,13\nred,14\nblue,15\nred,16\nblue,17\nred,18\nblue,19\nred,20\n\nQuestion: How many items are red?"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line. 'col=V' means every row has value V; that column is not repeated in the rows.\n\nData (10 rows):\n@color,size=M,weight\nblue,11\nred,12\nblue,13\nred,14\nblue,15\nred,16\nblue,17\nred,18\nblue,19\nred,20\n\nQuestion: How many items are red?"
 }, {
   "name" : "custom_id_column_sku",
   "question" : "How many items have price > 10?",
@@ -1770,7 +1770,7 @@
     "id_column" : "sku",
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@sku,qty\nSKU-1001,1\nSKU-1002,2\nSKU-1003,3\nSKU-1004,4\nSKU-1005,5\nSKU-1006,6\nSKU-1007,7\nSKU-1008,8\nSKU-1009,9\nSKU-10010,10\n\nQuestion: How many items have price > 10? First list the sku of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@sku,qty\nSKU-1001,1\nSKU-1002,2\nSKU-1003,3\nSKU-1004,4\nSKU-1005,5\nSKU-1006,6\nSKU-1007,7\nSKU-1008,8\nSKU-1009,9\nSKU-10010,10\n\nQuestion: How many items have price > 10? First list the sku of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "error_id_column_missing",
   "question" : "How many items have price > 10?",
@@ -1860,7 +1860,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line. 'col=V' means every row has value V; that column is not repeated in the rows.\n\nData (10 rows):\n@id=1,user_id,active=true\nUID_1\nUID_2\nUID_3\nUID_4\nUID_5\nUID_6\nUID_7\nUID_8\nUID_9\nUID_10\n\nQuestion: How many users are active? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line. 'col=V' means every row has value V; that column is not repeated in the rows.\n\nData (10 rows):\n@id=1,user_id,active=true\nUID_1\nUID_2\nUID_3\nUID_4\nUID_5\nUID_6\nUID_7\nUID_8\nUID_9\nUID_10\n\nQuestion: How many users are active? First list the user_id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "nested_payload_grounded",
   "question" : "How many users live in Paris?",
@@ -1920,7 +1920,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a table of 10 rows, one per line after the '@' header line. Each row's cells, in order: id, city.\n\nData (10 rows):\n@id,loc{city}\nN1,Berlin\nN2,Paris\nN3,Berlin\nN4,Paris\nN5,Berlin\nN6,Paris\nN7,Berlin\nN8,Paris\nN9,Berlin\nN10,Paris\n\nQuestion: How many users live in Paris? First list the id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a table of all 10 rows (the complete result; nothing was left out), one per line after the '@' header line. Each row's cells, in order: id, loc.city.\n\nData (10 rows):\n@id,loc{city}\nN1,Berlin\nN2,Paris\nN3,Berlin\nN4,Paris\nN5,Berlin\nN6,Paris\nN7,Berlin\nN8,Paris\nN9,Berlin\nN10,Paris\n\nQuestion: How many users live in Paris? First list the id of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "single_object_not_grounded",
   "question" : "How many users are active?",
@@ -1983,7 +1983,7 @@
     "id_column" : "sku",
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 10 rows: the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@sku,qty\nSKU-1001,1\nSKU-1002,2\nSKU-1003,3\nSKU-1004,4\nSKU-1005,5\nSKU-1006,6\nSKU-1007,7\nSKU-1008,8\nSKU-1009,9\nSKU-10010,10\n\nQuestion: How many rows have sku \"SKU-1001\"? First list the sku of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
+  "prompt" : "Data is a CSV table of all 10 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (10 rows):\n@sku,qty\nSKU-1001,1\nSKU-1002,2\nSKU-1003,3\nSKU-1004,4\nSKU-1005,5\nSKU-1006,6\nSKU-1007,7\nSKU-1008,8\nSKU-1009,9\nSKU-10010,10\n\nQuestion: How many rows have sku \"SKU-1001\"? First list the sku of every matching row, separated by commas. Then write a final line exactly: Count: <number>"
 }, {
   "name" : "boolean_id_not_unique",
   "question" : "How many rows have val > 2?",
@@ -2008,7 +2008,7 @@
     "id_column" : null,
     "ground_max_rows" : 200
   },
-  "prompt" : "Data is a CSV table of 5 rows: the first line (after '@') names the columns, then one row per line.\n\nData (5 rows):\n@id,val\nfalse,1\ntrue,2\nfalse,3\ntrue,4\nfalse,5\n\nQuestion: How many rows have val > 2?"
+  "prompt" : "Data is a CSV table of all 5 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (5 rows):\n@id,val\nfalse,1\ntrue,2\nfalse,3\ntrue,4\nfalse,5\n\nQuestion: How many rows have val > 2?"
 }, {
   "name" : "parse_bold_count",
   "answer_text" : "**Count: 7**",
@@ -2134,7 +2134,7 @@
     "ground_max_rows" : 200,
     "number_rows" : true
   },
-  "prompt" : "Data is a CSV table of 25 rows: the first line (after '@') names the columns, then one row per line. Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows.\n\nData (25 rows):\n@id,val\n1. 1,10\n2. 2,20\n3. 3,30\n4. 4,40\n5. 5,50\n6. 6,60\n7. 7,70\n8. 8,80\n9. 9,90\n10. 10,100\n11. 11,110\n12. 12,120\n13. 13,130\n14. 14,140\n15. 15,150\n16. 16,160\n17. 17,170\n18. 18,180\n19. 19,190\n20. 20,200\n21. 21,210\n22. 22,220\n23. 23,230\n24. 24,240\n25. 25,250\n\nQuestion: How many rows have val > 100? Respond with only the count."
+  "prompt" : "Data is a CSV table of all 25 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line. Rows are numbered 1., 2., ... to help counting; the numbers are not part of the data, and answers should not quote rows.\n\nData (25 rows):\n@id,val\n1. 1,10\n2. 2,20\n3. 3,30\n4. 4,40\n5. 5,50\n6. 6,60\n7. 7,70\n8. 8,80\n9. 9,90\n10. 10,100\n11. 11,110\n12. 12,120\n13. 13,130\n14. 14,140\n15. 15,150\n16. 16,160\n17. 17,170\n18. 18,180\n19. 19,190\n20. 20,200\n21. 21,210\n22. 22,220\n23. 23,230\n24. 24,240\n25. 25,250\n\nQuestion: How many rows have val > 100? Respond with only the count."
 }, {
   "name" : "table_25_rows_numbering_off",
   "question" : "How many rows have val > 100? Respond with only the count.",
@@ -2220,5 +2220,5 @@
     "ground_max_rows" : 200,
     "number_rows" : false
   },
-  "prompt" : "Data is a CSV table of 25 rows: the first line (after '@') names the columns, then one row per line.\n\nData (25 rows):\n@id,val\n1,10\n2,20\n3,30\n4,40\n5,50\n6,60\n7,70\n8,80\n9,90\n10,100\n11,110\n12,120\n13,130\n14,140\n15,150\n16,160\n17,170\n18,180\n19,190\n20,200\n21,210\n22,220\n23,230\n24,240\n25,250\n\nQuestion: How many rows have val > 100? Respond with only the count."
+  "prompt" : "Data is a CSV table of all 25 rows (the complete result; nothing was left out): the first line (after '@') names the columns, then one row per line.\n\nData (25 rows):\n@id,val\n1,10\n2,20\n3,30\n4,40\n5,50\n6,60\n7,70\n8,80\n9,90\n10,100\n11,110\n12,120\n13,130\n14,140\n15,150\n16,160\n17,170\n18,180\n19,190\n20,200\n21,210\n22,220\n23,230\n24,240\n25,250\n\nQuestion: How many rows have val > 100? Respond with only the count."
 } ]
