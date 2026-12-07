@@ -202,7 +202,7 @@
   }, {
     "name" : "structured_content_kept",
     "description" : "structuredContent is kept as it is; only the text block is rewritten",
-    "spec" : [ "3.3", "3.4" ],
+    "spec" : [ "3.3", "3.4", "3.9" ],
     "config" : { },
     "steps" : [ {
       "from" : "client",
@@ -817,7 +817,7 @@
   }, {
     "name" : "limit_table_cut",
     "description" : "With a size limit, a table that is longer is cut to its first rows; the instruction gives the rows that are missing and the lines of the original",
-    "spec" : [ ],
+    "spec" : [ "3.12" ],
     "config" : {
       "maxResultChars" : 1500
     },
@@ -850,7 +850,7 @@
   }, {
     "name" : "limit_one_line_rows_cut",
     "description" : "Rows written on one line each get no line numbers in the instruction",
-    "spec" : [ ],
+    "spec" : [ "3.12" ],
     "config" : {
       "maxResultChars" : 600
     },
@@ -883,7 +883,7 @@
   }, {
     "name" : "limit_part_cut",
     "description" : "A part that is longer than the limit is cut to its first rows; the cut row after it is not sent",
-    "spec" : [ ],
+    "spec" : [ "3.12" ],
     "config" : {
       "maxResultChars" : 900
     },
@@ -916,7 +916,7 @@
   }, {
     "name" : "limit_fits_untouched",
     "description" : "A table within the limit is sent whole",
-    "spec" : [ ],
+    "spec" : [ "3.12" ],
     "config" : {
       "maxResultChars" : 100000
     },
@@ -949,7 +949,7 @@
   }, {
     "name" : "limit_too_small_whole",
     "description" : "When fewer than two rows fit the limit, the table is sent whole",
-    "spec" : [ ],
+    "spec" : [ "3.12" ],
     "config" : {
       "maxResultChars" : 150
     },
