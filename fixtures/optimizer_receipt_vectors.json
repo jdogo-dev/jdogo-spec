@@ -555,7 +555,7 @@
       "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 44,
-        "instruction": 52,
+        "instruction": 63,
         "json": 178
       },
       "near_line": false
@@ -610,10 +610,10 @@
       "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 35,
-        "instruction": 48,
+        "instruction": 58,
         "json": 99
       },
-      "near_line": false
+      "near_line": true
     },
     {
       "name": "text_rows",
@@ -705,7 +705,7 @@
       "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 285,
-        "instruction": 27,
+        "instruction": 37,
         "json": 382
       },
       "near_line": false
@@ -732,7 +732,7 @@
       "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 15,
-        "instruction": 27,
+        "instruction": 37,
         "json": 26
       },
       "near_line": false
@@ -818,10 +818,10 @@
       "expected_rejected": [],
       "tokens_o200k": {
         "jdogo": 58,
-        "instruction": 39,
+        "instruction": 49,
         "json": 86
       },
-      "near_line": true
+      "near_line": false
     },
     {
       "name": "one_large_record",

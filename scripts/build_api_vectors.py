@@ -41,6 +41,10 @@ ENCODE_VALUES = [
     ("null", None),
     ("sparse_rows", [{"a": 1}, {"b": 2}, {"a": 3, "b": 4}]),
     ("timestamps", TIMES),
+    # Integers of any size keep every digit in every mode, in a list and in table rows. Whole floats (50.0, -0.0)
+    # are not here: JavaScript has no float distinct from the integer, so they cannot be the same in every SDK.
+    ("big_integers", [123456789012345678901234567890, -9007199254740993, 1000000000000000, 1.5, 1e-07, 0.1]),
+    ("big_integer_rows", [{"id": 9007199254740993 + i, "score": [0.25, 1.5, 7][i % 3], "big": 10 ** 30 + i} for i in range(4)]),
 ]
 
 DECODE_TEXTS = [
