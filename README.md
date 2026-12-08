@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="SPEC_2.3.md"><img src="https://img.shields.io/badge/spec-2.3.2-2563eb?style=flat-square" alt="Spec 2.3.2"></a>
-  <a href="SPEC_2.4.md"><img src="https://img.shields.io/badge/MCP%20proxy%20spec-2.4%20draft-0f172a?style=flat-square" alt="Spec 2.4 Draft"></a>
-  <a href="fixtures/"><img src="https://img.shields.io/badge/fixtures-206%20encode%20%C2%B7%2063%20read%20%C2%B7%2036%20limit-10b981?style=flat-square" alt="Conformance Fixtures"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-10b981?style=flat-square" alt="Apache-2.0"></a>
-  <a href="https://youtu.be/r4_eN3yPzdk"><img src="https://img.shields.io/badge/YouTube-Watch%20Film%20(1%3A47)-ef4444?style=flat-square&logo=youtube&logoColor=white" alt="Watch Official Film"></a>
+  <a href="SPEC_2.3.md"><img src="https://raw.githubusercontent.com/jdogo-dev/jdogo/main/docs/images/readme/badges/spec.svg" alt="Spec 2.3.2"></a>
+  <a href="SPEC_2.4.md"><img src="https://raw.githubusercontent.com/jdogo-dev/jdogo/main/docs/images/readme/badges/spec-24.svg" alt="MCP Spec 2.4"></a>
+  <a href="fixtures/"><img src="https://raw.githubusercontent.com/jdogo-dev/jdogo/main/docs/images/readme/badges/fixtures.svg" alt="305 Conformance Fixtures"></a>
+  <a href="LICENSE"><img src="https://raw.githubusercontent.com/jdogo-dev/jdogo/main/docs/images/readme/badges/license.svg" alt="Apache-2.0"></a>
+  <a href="https://youtu.be/r4_eN3yPzdk"><img src="https://raw.githubusercontent.com/jdogo-dev/jdogo/main/docs/images/readme/badges/youtube.svg" alt="Watch Official Film"></a>
 </p>
 
 <p align="center">
