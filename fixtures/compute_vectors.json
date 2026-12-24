@@ -8269,5 +8269,254 @@
     "spec": [
       "compute exact sums"
     ]
+  },
+  {
+    "name": "group_by_top_exact_totals",
+    "type": "eval",
+    "expression": "top group by team with sum(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "A",
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "group_by_bottom_exact_totals",
+    "type": "eval",
+    "expression": "bottom group by team with sum(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "B",
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "group_by_rank_exact_totals",
+    "type": "eval",
+    "expression": "rank group by team with sum(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": [
+        "A",
+        "B"
+      ],
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "group_by_top_exact_avg",
+    "type": "eval",
+    "expression": "top group by team with avg(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "B",
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "sum_decimal_after_cancel",
+    "type": "eval",
+    "expression": "sum(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 0.001,
+      "error_contains": null,
+      "exact_value": "0.001"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_sum_decimal_after_cancel_passed",
+    "type": "check",
+    "expression": "sum(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "value": 0.001,
+    "expected": {
+      "check_status": "passed"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_sum_decimal_after_cancel_mismatch",
+    "type": "check",
+    "expression": "sum(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "value": 0,
+    "expected": {
+      "check_status": "mismatch"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_avg_decimal_after_cancel_passed",
+    "type": "check",
+    "expression": "avg(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "value": 0.0003333333333333333,
+    "expected": {
+      "check_status": "passed"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
   }
 ]
