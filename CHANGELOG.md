@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **fixtures/compute_vectors.json: exact sums (12 new cases, 210 in all).** A float sum and a float check could agree on a wrong total, so a wrong answer was reported as verified: eleven times `999999999999999` gave `10999999999999988` with the check `passed`. The new cases fix the rule for every SDK with `compute`. `sum` adds each value as the decimal it is written as, so whole totals past 2^53 are exact (`"10999999999999989"`), `0.1 + 0.2` is `0.3`, and `1e308 + 1e308` is exact. `avg` divides the exact total, and `median` takes its midpoint without overflow. The check must call a rounded total a `mismatch` and an exact one, even given as digits, `passed`. Results are compared through a new `exact_value` field (decimal digits, compared exactly as a decimal), because a host number cannot always hold the total. JavaScript 3.0.3 already passes; Python and Java change to match. A value that is not finite (`Infinity`, `NaN`) is an error in an aggregate; JSON cannot hold it, so each SDK tests it on its own.
+
 - **Spec 2.4.1 (MCP proxy, more servers):** two rules in `SPEC_2.4.md`. Rule 3.7 reads a block that is the `str()` of Python values (single quotes, `True`, `False`, `None`) as the same JSON value; rule 3.8 keeps up to three lines of text before JSON that runs to the end of the block. Both then follow rules 3.2 and 3.3 unchanged, so a rewrite is still exact, and `_meta.jdogo` adds `source`. Ten new sessions in `fixtures/mcp_proxy_vectors.json` (47); the 37 existing ones are unchanged. On five official MCP servers, the proxy now saves 33.2% of all tool output instead of 15.7% (SQLite 0% to 53.5%, fetch 0% to 28.9%), every rewrite exact.
 
 ## [2.3.2] - 2026-12-06
